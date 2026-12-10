@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14060f">
+<meta name="robots" content="noindex,nofollow">
+<title>A Little Gift, A Lot of Love — ⁵⁴ ♡</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 58C13 44 3 34 3 21 3 11.5 10.5 5 19 5c5.8 0 10 3 13 8 3-5 7.2-8 13-8 8.5 0 16 6.5 16 16 0 13-10 23-29 37z' fill='%23b0204e'/%3E%3Ctext x='32' y='37' font-family='Georgia,serif' font-weight='700' font-size='21' text-anchor='middle' fill='%23ffe3b0'%3E54%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, private, cinematic - a love letter that happens to hold a gift
+   IDEA: a velvet gift box in a dark plum room, lit by drifting gold light
+   PICTURE: the box itself - satin ribbon, bow, a little gold 54 tag - then the light inside it
+   COLOUR and TYPE: plum-black, burgundy velvet, rose and soft gold; Great Vibes and Aref Ruqaa for names, Amiri / Cormorant for words
+   LAYOUT: one full-screen scene at a time, centred, nothing to scroll */
+:root{--plum:#14060f;--wine:#5c0f2e;--rose:#f2a3bd;--gold:#f3cf8e;--gold2:#c9974f;--ink:#fff4ef;--soft:rgba(255,236,230,.72)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--plum);color:var(--ink);overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+body{font:400 18px/1.7 Amiri,"Times New Roman",serif}
+html[dir=ltr] body{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px}
+#bg{position:fixed;inset:0;background:radial-gradient(110% 75% at 50% 40%,#3a2230 0%,#2a1520 35%,#170b11 70%,#0b0508 100%)}
+#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(55% 38% at 50% 48%,rgba(240,170,195,.12),transparent 70%)}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#app{position:fixed;inset:0;z-index:3}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 64px) 22px calc(env(safe-area-inset-bottom) + 28px);text-align:center;opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 0s linear 1.1s}
+.scene.on{opacity:1;visibility:visible;transition:opacity 1.1s ease,visibility 0s}
+.top{position:fixed;top:calc(env(safe-area-inset-top) + 12px);inset-inline:14px;display:flex;justify-content:space-between;z-index:6;pointer-events:none}
+.chip{pointer-events:auto;appearance:none;border:1px solid rgba(243,207,142,.28);background:rgba(30,8,22,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--gold);height:44px;min-width:44px;padding:0 14px;border-radius:999px;font:600 15px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;cursor:pointer;display:grid;place-items:center}
+.chip svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.chip:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.mark{font:400 15px/1 "Cormorant Garamond",serif;color:rgba(243,207,142,.55);letter-spacing:.1em}
+/* intro */
+.name{font:400 clamp(58px,17vw,92px)/1 "Great Vibes",cursive;color:#f6d3df;text-shadow:0 0 22px rgba(240,140,180,.4),0 0 60px rgba(255,190,150,.15);margin:0}
+.name em{display:block;font:italic 500 clamp(20px,5.6vw,26px)/1.2 "Cormorant Garamond",serif;color:#e9a9c0;letter-spacing:.04em;margin-bottom:4px}
+.name span{font-family:Georgia,serif;font-size:.42em;color:var(--rose);vertical-align:.4em;margin-inline-start:.15em}
+.tag{margin:10px auto 0;max-width:20em;color:var(--soft);font-size:clamp(17px,4.6vw,22px);line-height:1.5}
+html[dir=ltr] .tag{font-style:italic}
+.boxwrap{position:relative;width:min(72vw,300px);aspect-ratio:300/330;margin:clamp(10px,3vh,26px) auto 4px;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+.boxwrap svg{width:100%;height:100%;overflow:visible;display:block}
+.fh{position:absolute;width:12px;height:12px;pointer-events:none;color:#d987a6;opacity:0;animation:fh 5.5s ease-in-out infinite}
+.fh svg{width:100%;height:100%;fill:currentColor}
+@keyframes fh{0%{opacity:0;transform:translateY(8px) scale(.8)}25%{opacity:.85}70%{opacity:.6}100%{opacity:0;transform:translateY(-26px) scale(1.05)}}
+.opening .fh{animation:none;opacity:0;transition:opacity .6s}
+#sheenBar{animation:sheen 4.8s ease-in-out infinite}
+@keyframes sheen{0%,35%{transform:skewX(-14deg) translateX(0)}70%,100%{transform:skewX(-14deg) translateX(320px)}}
+.breathe{animation:breathe 3.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.022)}}
+.hint{color:var(--gold);font-size:16px;opacity:.85;animation:hint 2.4s ease-in-out infinite;margin-top:6px}
+@keyframes hint{0%,100%{opacity:.45}50%{opacity:1}}
+#lid,#bow,#ribLid,#tailL,#tailR,#loopL,#loopR,#knot,#tag54,#light{transform-box:fill-box}
+.opening #loopL{transition:transform 1s cubic-bezier(.6,-.1,.4,1),opacity .9s ease .15s;transform-origin:100% 60%;transform:rotate(-70deg) scale(.2);opacity:0}
+.opening #loopR{transition:transform 1s cubic-bezier(.6,-.1,.4,1),opacity .9s ease .15s;transform-origin:0% 60%;transform:rotate(70deg) scale(.2);opacity:0}
+.opening #knot{transition:opacity .6s ease .5s,transform .8s ease .4s;opacity:0;transform:scale(.4)}
+.opening #tailL{transition:transform 1.3s cubic-bezier(.5,0,.3,1) .35s,opacity .9s ease .75s;transform:translate(-30px,120px) rotate(-25deg);opacity:0}
+.opening #tailR{transition:transform 1.3s cubic-bezier(.5,0,.3,1) .35s,opacity .9s ease .75s;transform:translate(30px,120px) rotate(25deg);opacity:0}
+.opening #tag54{transition:transform 1.2s ease .4s,opacity 1s ease .6s;transform:translate(26px,90px) rotate(40deg);opacity:0}
+.opening #ribLid{transition:opacity .6s ease .9s;opacity:0}
+.opening #lid{transition:transform 1.6s cubic-bezier(.45,-.25,.3,1) 1.1s,opacity 1.2s ease 1.6s;transform-origin:20% 100%;transform:translate(-70px,-190px) rotate(-26deg);opacity:0}
+#light{opacity:0;transform-origin:50% 100%;transform:scaleY(.3)}
+.opening #light{transition:opacity 1.2s ease 1.5s,transform 1.6s cubic-bezier(.2,.8,.2,1) 1.5s;opacity:1;transform:scaleY(1)}
+#rays{transform-box:fill-box;transform-origin:50% 100%;animation:rays 9s linear infinite}
+@keyframes rays{to{transform:rotate(360deg)}}
+/* letter */
+.paper{position:relative;width:min(92vw,460px);padding:34px 26px 30px;border-radius:24px;background:linear-gradient(160deg,rgba(70,40,55,.55),rgba(40,22,32,.55));border:1px solid rgba(243,207,142,.22);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 0 60px rgba(255,170,190,.05)}
+.paper::before{content:"⁵⁴ ♡";position:absolute;top:12px;inset-inline-end:18px;color:rgba(243,207,142,.55);font:500 14px/1 "Cormorant Garamond",serif;letter-spacing:.08em}
+.lines p{margin:0 0 4px;font-size:clamp(20px,5.4vw,25px);line-height:1.75;color:#fff2ec;opacity:0;filter:blur(8px);transform:translateY(8px);transition:opacity 1.2s ease,filter 1.2s ease,transform 1.2s ease}
+html[dir=ltr] .lines p{font-style:italic;font-size:clamp(21px,5.6vw,26px);line-height:1.5}
+.lines p.in{opacity:1;filter:blur(0);transform:none}
+.lines p.hl{color:var(--rose);font-family:"Aref Ruqaa",Amiri,serif;font-size:clamp(23px,6vw,28px)}
+html[dir=ltr] .lines p.hl{font:400 clamp(30px,8vw,38px)/1.3 "Great Vibes",cursive;color:var(--rose)}
+.btn{appearance:none;border:0;cursor:pointer;margin-top:26px;min-height:54px;padding:0 30px;border-radius:999px;color:#2a0614;font:700 19px/1 Amiri,serif;background:linear-gradient(135deg,#ffe3b8,#f3c98a 45%,#e7a9bd);box-shadow:0 10px 34px rgba(243,170,150,.35),inset 0 1px 0 rgba(255,255,255,.6);opacity:0;transform:translateY(10px) scale(.97);transition:opacity .9s ease,transform .9s ease,box-shadow .4s}
+html[dir=ltr] .btn{font:600 20px/1 "Cormorant Garamond",serif;letter-spacing:.02em}
+.btn.in{opacity:1;transform:none}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{cursor:default;filter:saturate(.7);opacity:.75}
+.btn.glow{animation:bglow 2.6s ease-in-out infinite}
+@keyframes bglow{0%,100%{box-shadow:0 10px 34px rgba(243,170,150,.3),inset 0 1px 0 rgba(255,255,255,.6)}50%{box-shadow:0 10px 50px rgba(255,170,200,.6),inset 0 1px 0 rgba(255,255,255,.6)}}
+/* reveal */
+.amount{position:relative;margin:0;line-height:.9}
+.amount .n{display:block;font:600 clamp(120px,40vw,190px)/.9 "Cormorant Garamond",Georgia,serif;background:linear-gradient(100deg,#d98aa8 0%,#f7d2df 28%,#f3cf9a 45%,#fff0e6 52%,#e39bb6 70%,#f6d4a8 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(240,150,185,.35));animation:shine 4.5s ease-in-out infinite;opacity:0;transform:scale(.85);transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.amount .c{display:block;margin-top:6px;font:600 18px/1 "Cormorant Garamond",serif;letter-spacing:.5em;color:var(--gold);opacity:0;transition:opacity 1s ease .6s;padding-inline-start:.5em}
+.revealed .amount .n{opacity:1;transform:none}.revealed .amount .c{opacity:.9}
+@keyframes shine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.sig{font:400 clamp(30px,8vw,40px)/1.2 "Great Vibes",cursive;color:var(--rose);margin:16px 0 0;opacity:0;transition:opacity 1.2s ease 1s}
+.sig small{font:500 .48em/1 "Cormorant Garamond",serif;color:var(--gold);letter-spacing:.06em;display:block;margin-top:6px}
+.treat{max-width:21em;margin:14px auto 0;font-size:clamp(19px,5vw,23px);line-height:1.65;color:#fff0ea;opacity:0;transition:opacity 1.2s ease 1.6s}
+html[dir=ltr] .treat{font-style:italic}
+.revealed .sig,.revealed .treat{opacity:1}
+.note{margin:12px auto 0;max-width:22em;font-size:15px;line-height:1.55;color:rgba(255,230,222,.6);opacity:0;transition:opacity .9s ease .3s}
+.note.in{opacity:1}
+.status{margin:22px auto 0;max-width:22em;display:none}
+.status.on{display:block;animation:fadein 1.2s ease}
+.status p{margin:0 0 4px;font-size:clamp(19px,5vw,22px);color:#fff1ea}
+.status p:first-of-type{color:var(--rose);font-family:"Aref Ruqaa",Amiri,serif;font-size:clamp(22px,5.8vw,26px)}
+html[dir=ltr] .status p{font-style:italic}
+html[dir=ltr] .status p:first-of-type{font:400 clamp(30px,8vw,36px)/1.25 "Great Vibes",cursive}
+.wait{display:inline-flex;align-items:center;gap:10px;margin-top:12px;color:rgba(243,207,142,.8);font-size:15px}
+.wait i{width:14px;height:14px;background:var(--rose);transform:rotate(45deg);position:relative;animation:beat 1.4s ease-in-out infinite;border-radius:2px}
+.wait i::before,.wait i::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--rose)}
+.wait i::before{left:-7px}.wait i::after{top:-7px}
+@keyframes beat{0%,100%{transform:rotate(45deg) scale(.85)}30%{transform:rotate(45deg) scale(1.08)}}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* final */
+.final h2{margin:0;font:700 clamp(26px,7vw,34px)/1.4 "Aref Ruqaa",Amiri,serif;color:#ffe3d6;text-shadow:0 0 24px rgba(255,150,190,.4)}
+html[dir=ltr] .final h2{font:400 clamp(38px,10vw,50px)/1.2 "Great Vibes",cursive}
+.final .body{max-width:22em;margin:16px auto 0;font-size:clamp(19px,5vw,22px);line-height:1.8;color:#fff0ea}
+html[dir=ltr] .final .body{font-style:italic;line-height:1.55}
+.final .love{margin-top:14px;color:var(--rose);font-size:clamp(21px,5.6vw,25px)}
+.final .with{margin-top:18px;font:400 clamp(32px,8.6vw,42px)/1.1 "Great Vibes",cursive;color:var(--gold)}
+.final .fiftyfour{margin-top:6px;font:500 20px/1 "Cormorant Garamond",serif;color:var(--rose);letter-spacing:.06em}
+.final > *{opacity:0;transform:translateY(10px);transition:opacity 1.3s ease,transform 1.3s ease}
+.final > .in{opacity:1;transform:none}
+.loading .heart{width:46px;height:46px;position:relative;transform:rotate(45deg);background:var(--wine);animation:beat 1.3s ease-in-out infinite;border-radius:4px}
+.loading .heart::before,.loading .heart::after{content:"";position:absolute;width:46px;height:46px;border-radius:50%;background:var(--wine)}
+.loading .heart::before{left:-23px}.loading .heart::after{top:-23px}
+.loading p{margin-top:34px;color:rgba(243,207,142,.6);font:500 16px/1 "Cormorant Garamond",serif;letter-spacing:.1em}
+.empty h2{font:400 clamp(44px,12vw,60px)/1 "Great Vibes",cursive;color:var(--rose);margin:0 0 10px}
+.empty p{color:var(--soft);max-width:20em}
+.demo{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 8px);left:50%;transform:translateX(-50%);z-index:7;font:500 12px/1 system-ui,sans-serif;color:rgba(255,220,200,.5);letter-spacing:.04em;pointer-events:none;display:none}
+@media (max-height:640px){.boxwrap{width:min(58vw,240px)}.name{font-size:54px}.amount .n{font-size:110px}}
+@media (prefers-reduced-motion:reduce){.breathe,.hint,#rays,.btn.glow,.wait i,.amount .n{animation:none}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="top">
+  <button class="chip" id="bLang" aria-label="English">EN</button>
+  <button class="chip" id="bSound" aria-label="الموسيقى"><svg viewBox="0 0 24 24" id="icoSound"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M17 10l4 4M21 10l-4 4"/></svg></button>
+</div>
+<main id="app">
+  <section class="scene loading on" id="sLoad"><div class="heart"></div><p>⁵⁴ ♡</p></section>
+
+  <section class="scene" id="sIntro" aria-label="Gift">
+    <h1 class="name" dir="ltr"><em>For My</em> Amal<span>♡</span></h1>
+    <p class="tag" data-t="tagline"></p>
+    <button class="boxwrap" id="box" aria-label="Open the gift">
+      <span class="fh" style="left:6%;top:40%;animation-delay:0s;width:12px;height:12px"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.5 2 12.3 2 8.5 2 5.4 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.5C13 4 14.7 3 16.6 3 19.6 3 22 5.4 22 8.5c0 3.8-3 7-10 12.5z"/></svg></span><span class="fh" style="left:16%;top:14%;animation-delay:1.2s;width:10px;height:10px"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.5 2 12.3 2 8.5 2 5.4 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.5C13 4 14.7 3 16.6 3 19.6 3 22 5.4 22 8.5c0 3.8-3 7-10 12.5z"/></svg></span><span class="fh" style="left:84%;top:12%;animation-delay:2.1s;width:11px;height:11px"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.5 2 12.3 2 8.5 2 5.4 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.5C13 4 14.7 3 16.6 3 19.6 3 22 5.4 22 8.5c0 3.8-3 7-10 12.5z"/></svg></span><span class="fh" style="left:92%;top:44%;animation-delay:0.6s;width:13px;height:13px"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.5 2 12.3 2 8.5 2 5.4 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.5C13 4 14.7 3 16.6 3 19.6 3 22 5.4 22 8.5c0 3.8-3 7-10 12.5z"/></svg></span><span class="fh" style="left:10%;top:72%;animation-delay:3.0s;width:10px;height:10px"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.5 2 12.3 2 8.5 2 5.4 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.5C13 4 14.7 3 16.6 3 19.6 3 22 5.4 22 8.5c0 3.8-3 7-10 12.5z"/></svg></span><span class="fh" style="left:88%;top:74%;animation-delay:3.8s;width:12px;height:12px"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.5 2 12.3 2 8.5 2 5.4 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.5C13 4 14.7 3 16.6 3 19.6 3 22 5.4 22 8.5c0 3.8-3 7-10 12.5z"/></svg></span><span class="fh" style="left:50%;top:2%;animation-delay:4.4s;width:9px;height:9px"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.5 2 12.3 2 8.5 2 5.4 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.5C13 4 14.7 3 16.6 3 19.6 3 22 5.4 22 8.5c0 3.8-3 7-10 12.5z"/></svg></span>
+      <div class="breathe" id="boxInner" style="width:100%;height:100%">
+      <svg viewBox="0 0 300 330" aria-hidden="true">
+        <defs>
+          <linearGradient id="bodyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eab0c6"/><stop offset=".5" stop-color="#cf7f9f"/><stop offset="1" stop-color="#8e3557"/></linearGradient>
+          <linearGradient id="lidG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c4d5"/><stop offset="1" stop-color="#d993b0"/></linearGradient>
+          <linearGradient id="lidFront" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e7a9c0"/><stop offset=".6" stop-color="#dc98b3"/><stop offset="1" stop-color="#c27896"/></linearGradient>
+          <linearGradient id="satin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9b170"/><stop offset=".4" stop-color="#f6dea8"/><stop offset=".6" stop-color="#efd093"/><stop offset="1" stop-color="#d4a964"/></linearGradient>
+          <linearGradient id="satinV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e2ae"/><stop offset="1" stop-color="#d9b06c"/></linearGradient>
+          <radialGradient id="glowIn" cx=".5" cy="1" r=".9"><stop offset="0" stop-color="#fff6e8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd6c2" stop-opacity=".55"/><stop offset="1" stop-color="#ff9cc0" stop-opacity="0"/></radialGradient>
+          <linearGradient id="ray" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff3e2" stop-opacity=".7"/><stop offset="1" stop-color="#ffd2e0" stop-opacity="0"/></linearGradient>
+          <radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+          <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <clipPath id="bodyClip"><rect x="60" y="170" width="180" height="132" rx="6"/></clipPath>
+        </defs>
+        <ellipse cx="150" cy="306" rx="118" ry="12" fill="url(#shadow)"/>
+        <g id="light">
+          <g id="rays" opacity=".85">
+            <path d="M150 178 L95 -40 L125 -40 Z" fill="url(#ray)"/><path d="M150 178 L175 -40 L205 -40 Z" fill="url(#ray)"/>
+            <path d="M150 178 L20 10 L40 -8 Z" fill="url(#ray)"/><path d="M150 178 L262 -8 L280 10 Z" fill="url(#ray)"/>
+            <path d="M150 178 L140 -60 L160 -60 Z" fill="url(#ray)"/>
+          </g>
+          <ellipse cx="150" cy="176" rx="100" ry="66" fill="url(#glowIn)"/>
+        </g>
+        <g id="base">
+          <rect x="60" y="170" width="180" height="132" rx="6" fill="url(#bodyG)"/>
+          <g clip-path="url(#bodyClip)">
+            <rect x="60" y="170" width="180" height="10" fill="#5a1430" opacity=".28"/>
+            <rect x="196" y="170" width="44" height="132" fill="#4a0f28" opacity=".18"/>
+            <rect id="sheenBar" x="-60" y="170" width="70" height="132" fill="url(#sheen)" transform="skewX(-14)"/>
+          </g>
+          <rect x="137" y="170" width="26" height="132" fill="url(#satin)"/>
+        </g>
+        <g id="lid">
+          <rect x="48" y="138" width="204" height="36" rx="5" fill="url(#lidFront)"/>
+          <rect x="48" y="132" width="204" height="12" rx="5" fill="url(#lidG)"/>
+          <rect x="48" y="166" width="204" height="8" fill="#7d2848" opacity=".18"/>
+          <g id="ribLid"><rect x="137" y="132" width="26" height="42" fill="url(#satin)"/></g>
+        </g>
+        <g id="bow">
+          <path id="tailL" d="M147 130 L122 172 L132 172 L136 182 L152 134 Z" fill="url(#satinV)"/>
+          <path id="tailR" d="M153 130 L178 172 L168 172 L164 182 L148 134 Z" fill="url(#satinV)"/>
+          <path id="loopL" d="M150 128 C134 98 100 86 96 104 C92 122 124 132 150 130 Z" fill="none" stroke="url(#satin)" stroke-width="11" stroke-linejoin="round"/>
+          <path id="loopR" d="M150 128 C166 98 200 86 204 104 C208 122 176 132 150 130 Z" fill="none" stroke="url(#satin)" stroke-width="11" stroke-linejoin="round"/>
+          <ellipse id="knot" cx="150" cy="129" rx="10" ry="8" fill="#f3d79f" stroke="#d4a964" stroke-width="1"/>
+        </g>
+        <g id="tag54">
+          <g transform="rotate(-12 198 232)">
+            <rect x="174" y="218" width="50" height="28" rx="4" fill="#fbeee6" stroke="#e7c9b6" stroke-width=".8"/>
+            <text x="199" y="237" font-family="'Cormorant Garamond',Georgia,serif" font-weight="700" font-size="14" fill="#7a2446" text-anchor="middle">54 ♡</text>
+          </g>
+        </g>
+      </svg>
+      </div>
+    </button>
+    <p class="hint" data-t="hint"></p>
+  </section>
+
+  <section class="scene" id="sLetter">
+    <div class="paper">
+      <div class="lines" id="lines"></div>
+      <button class="btn" id="bDiscover" data-t="discover"></button>
+    </div>
+  </section>
+
+  <section class="scene" id="sReveal">
+    <p class="amount"><span class="n" id="amt">54</span><span class="c" id="cur">SAR</span></p>
+    <p class="sig" dir="ltr">For My Amal, With All My Love.<small>⁵⁴ ♡</small></p>
+    <p class="treat" data-t="treat"></p>
+    <div id="claimArea">
+      <button class="btn glow" id="bClaim" data-t="claim"></button>
+      <p class="note" id="claimNote" data-t="claimNote"></p>
+    </div>
+    <div class="status" id="stClaimed">
+      <p data-t="claimed1"></p><p data-t="claimed2"></p><p data-t="claimed3"></p>
+      <span class="wait"><i></i><span data-t="waiting"></span></span>
+    </div>
+    <div class="status" id="stSent">
+      <button class="btn in glow" id="bFinal" data-t="openFinal"></button>
+    </div>
+  </section>
+
+  <section class="scene final" id="sFinal">
+    <h2 data-t="final1"></h2>
+    <p class="body" data-t="final2"></p>
+    <p class="love" data-t="final3"></p>
+    <p class="with" dir="ltr">With love, Osama.</p>
+    <p class="fiftyfour" dir="ltr">⁵⁴ ♡</p>
+  </section>
+
+  <section class="scene empty" id="sEmpty">
+    <h2>♡</h2>
+    <p data-t="unavailable"></p>
+  </section>
+</main>
+<p class="demo" id="demo">معاينة · Preview</p>
+<audio id="music" src="music.mp3" loop preload="none"></audio>
+<script>
+// ------------------------------------------------------------------ settings (public values only)
+const CONFIG = {
+  SUPABASE_URL: 'https://vgaxpblwzkneguokrhrv.supabase.co',        // https://xxxx.supabase.co  (filled in during setup)
+  SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZnYXhwYmx3emtuZWd1b2tyaHJ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjM5MzMsImV4cCI6MjExMjQ5OTkzM30.Y7Gw01QgtJwVFPceYzEHEyPeaoYsdbsfMxBH_PDq384',   // the public "anon" key - safe in the browser, protected by Row Level Security
+};
+</script>
+<script>
+{
+'use strict';
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+const TOKEN = (q.get('g') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
+const LIVE = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY) && !q.has('demo');
+const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ------------------------------------------------------------------ words
+const T = {
+  ar: {
+    tagline: 'لأن إسعادك لا يحتاج إلى مناسبة.', hint: 'المسي الهدية لتفتحيها ♡',
+    letter: ['لأن فرحتك عندي بالدنيا وما فيها،', 'ولأن إسعادك لا يحتاج إلى مناسبة.', '*يا أمولتي الجميلة،', 'هذي هدية صغيرة من أوسيييي،', 'تحمل لك حبًا أكبر بكثير من قيمتها.'],
+    discover: 'اكتشفي هديتك ♡',
+    treat: 'قهوتك وحلاك اليوم على أوسيييي، تدلعي يا أجمل هدايا ربي لي.',
+    claim: 'استلمي هديتك ♡', claiming: 'لحظة يا قلبي…',
+    claimNote: 'لما تضغطين هنا يوصلني إشعار، وأرسل لك هديتك بنفسي ♡',
+    claimed1: 'وصل طلب هديتك لأوسيييي بنجاح ♡', claimed2: 'هديتك في طريقها إليك يا أمولتي الجميلة.', claimed3: 'انتظري قليلًا حتى أرسلها لك بكل حب.',
+    waiting: 'أوسيييي يجهّز هديتك…',
+    openFinal: 'وصلت هديتك ♡ افتحي رسالتي',
+    final1: 'أرسلت لك هديتك يا أمولتي الجميلة ♡',
+    final2: 'الله يهنيك فيها ويسعدك أضعاف ما تسعدين قلبي، ويديمك لي ويحفظك من كل شر، ويجمعني فيك على خير وفي خير.',
+    final3: 'أحبك، اليوم وكل يوم.',
+    unavailable: 'هذي الهدية غير متاحة حاليًا ♡',
+    errClaim: 'ما قدرت أوصل الطلب الحين، جربي مرة ثانية ♡',
+    music: 'الموسيقى', lang: 'English', currency: { SAR: 'SAR' },
+  },
+  en: {
+    tagline: 'Because making you happy needs no special occasion.', hint: 'Touch the gift to open it ♡',
+    letter: ['Because your joy means the whole world to me,', 'and making you happy needs no occasion.', '*My beautiful Amoulti,', 'this is a little gift from Ossy,', 'carrying a love far bigger than its value.'],
+    discover: 'Discover your gift ♡',
+    treat: 'Your coffee and sweets today are on Ossy — treat yourself, my most beautiful gift from God.',
+    claim: 'Receive your gift ♡', claiming: 'One moment, my heart…',
+    claimNote: 'Tapping this sends me a little note, and I’ll send your gift myself ♡',
+    claimed1: 'Your gift request reached Ossy ♡', claimed2: 'Your gift is on its way to you, my beautiful Amoulti.', claimed3: 'Wait just a little while I send it with all my love.',
+    waiting: 'Ossy is preparing your gift…',
+    openFinal: 'Your gift has arrived ♡ Open my letter',
+    final1: 'I’ve sent you your gift, my beautiful Amoulti ♡',
+    final2: 'May you enjoy it, and may God bless you with happiness many times more than the joy you give my heart. May He keep you for me, protect you from all harm, and bring us together in goodness.',
+    final3: 'I love you, today and every day.',
+    unavailable: 'This gift isn’t available right now ♡',
+    errClaim: 'I couldn’t send your request just now — please try again ♡',
+    music: 'Music', lang: 'العربية',
+  },
+};
+let LANG = 'ar';
+try { const s = localStorage.getItem('gift54-lang'); if (s === 'en' || s === 'ar') LANG = s; } catch (e) {}
+
+// ------------------------------------------------------------------ the gift (from the database, or a sample in preview)
+let gift = null, scene = 'load', claimBusy = false, pollT = 0;
+function letterLines() {
+  const m = gift && (LANG === 'ar' ? gift.message_ar : gift.message_en);
+  if (m && m.trim()) return m.trim().split(/\n+/).map((l, i) => i === 2 && !l.startsWith('*') ? l : l);
+  return T[LANG].letter;
+}
+function applyLang() {
+  const L = T[LANG], ar = LANG === 'ar';
+  document.documentElement.lang = LANG; document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(el => { const k = el.dataset.t; if (k === 'claim' && claimBusy) el.textContent = L.claiming; else if (typeof L[k] === 'string') el.textContent = L[k]; });
+  $('bLang').textContent = ar ? 'EN' : 'ع'; $('bLang').setAttribute('aria-label', L.lang);
+  $('bSound').setAttribute('aria-label', L.music);
+  buildLetter(scene === 'letter');
+  try { localStorage.setItem('gift54-lang', LANG); } catch (e) {}
+}
+function buildLetter(show) {
+  const box = $('lines'); box.innerHTML = '';
+  letterLines().forEach(l => { const p = document.createElement('p'); const hl = l.startsWith('*'); p.textContent = hl ? l.slice(1) : l; if (hl) p.className = 'hl'; if (show) p.classList.add('in'); box.appendChild(p); });
+}
+$('bLang').addEventListener('click', () => { LANG = LANG === 'ar' ? 'en' : 'ar'; applyLang(); });
+
+// ------------------------------------------------------------------ server
+// the public key goes in apikey; older keys are JWTs and also go in Authorization
+function hdr() { const h = { 'Content-Type': 'application/json', apikey: CONFIG.SUPABASE_ANON_KEY }; if (CONFIG.SUPABASE_ANON_KEY.startsWith('eyJ')) h.Authorization = `Bearer ${CONFIG.SUPABASE_ANON_KEY}`; return h; }
+async function rpc(name, body) {
+  const r = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/${name}`, { method: 'POST', headers: hdr(), body: JSON.stringify(body) });
+  if (!r.ok) throw new Error('rpc ' + r.status);
+  return r.json();
+}
+async function loadGift() {
+  if (!LIVE) { gift = { recipient_name: 'Amal', amount: 54, currency: 'SAR', status: 'pending' }; $('demo').style.display = 'block'; return; }
+  if (!TOKEN) { gift = null; return; }
+  try { const rows = await rpc('get_gift_public', { p_token: TOKEN }); gift = Array.isArray(rows) ? rows[0] || null : rows; }
+  catch (e) { gift = null; }
+}
+async function claim() {
+  if (!LIVE) { await new Promise(r => setTimeout(r, 1200)); gift.status = 'claimed'; setTimeout(() => { if (gift.status === 'claimed') { gift.status = 'sent'; onStatus(); } }, 7000); return 'claimed'; }
+  const r = await fetch(`${CONFIG.SUPABASE_URL}/functions/v1/claim-gift`, { method: 'POST', headers: hdr(), body: JSON.stringify({ token: TOKEN }) });
+  if (!r.ok) throw new Error('claim ' + r.status);
+  const j = await r.json();
+  if (!j || !j.status) throw new Error('claim');
+  gift.status = j.status;
+  return j.status;
+}
+async function poll() {
+  clearTimeout(pollT);
+  if (!LIVE || !gift || gift.status !== 'claimed') return;
+  if (!document.hidden) { try { const rows = await rpc('get_gift_public', { p_token: TOKEN }); const g = Array.isArray(rows) ? rows[0] : rows; if (g && g.status !== gift.status) { gift.status = g.status; onStatus(); } } catch (e) {} }
+  pollT = setTimeout(poll, 8000);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+
+// ------------------------------------------------------------------ scenes
+function show(id) {
+  document.querySelectorAll('.scene').forEach(s => s.classList.toggle('on', s.id === id));
+}
+function startIntro() { scene = 'intro'; show('sIntro'); }
+let opened = false;
+$('box').addEventListener('click', () => {
+  if (opened) return; opened = true;
+  music.firstTouch(); chime();
+  $('boxInner').classList.remove('breathe');
+  $('box').classList.add('opening');
+  const hn = document.querySelector('.hint'); hn.style.animation = 'none'; hn.style.transition = 'opacity .6s'; hn.style.opacity = 0;
+  setTimeout(() => { const r = $('box').getBoundingClientRect(); fx.burst(r.left + r.width / 2, r.top + r.height * 0.5, REDUCED ? 40 : 150); }, 1700);
+  setTimeout(() => fx.flash(), 2900);
+  setTimeout(startLetter, 3500);
+});
+function startLetter() {
+  scene = 'letter'; buildLetter(false); show('sLetter');
+  const ps = [...$('lines').children];
+  ps.forEach((p, i) => setTimeout(() => p.classList.add('in'), 900 + i * (REDUCED ? 300 : 1100)));
+  setTimeout(() => $('bDiscover').classList.add('in'), 900 + ps.length * (REDUCED ? 300 : 1100) + 400);
+}
+$('bDiscover').addEventListener('click', () => { if (!$('bDiscover').classList.contains('in')) return; startReveal(); });
+function startReveal() {
+  scene = 'reveal';
+  const amt = gift ? Number(gift.amount) : 54;
+  $('amt').textContent = Number.isInteger(amt) ? String(amt) : amt.toFixed(2);
+  $('cur').textContent = (gift && gift.currency) || 'SAR';
+  show('sReveal');
+  const sec = $('sReveal'); sec.classList.remove('revealed');
+  setTimeout(() => { const r = $('amt').getBoundingClientRect(); fx.assemble($('amt').textContent, r); }, 500);
+  setTimeout(() => sec.classList.add('revealed'), 2300);
+  setTimeout(() => { const r = $('amt').getBoundingClientRect(); fx.burst(r.left + r.width / 2, r.top + r.height / 2, REDUCED ? 20 : 70, true); }, 2400);
+  setTimeout(renderStatus, 3900);
+}
+function renderStatus() {
+  const st = gift ? gift.status : 'pending';
+  $('claimArea').style.display = st === 'pending' ? '' : 'none';
+  $('stClaimed').classList.toggle('on', st === 'claimed');
+  $('stSent').classList.toggle('on', st === 'sent');
+  if (st === 'pending') { $('bClaim').classList.add('in'); $('claimNote').classList.add('in'); }
+  if (st === 'claimed') poll();
+}
+function onStatus() {
+  if (scene === 'reveal') {
+    renderStatus();
+    if (gift.status === 'sent') setTimeout(startFinal, 1400);
+  }
+}
+$('bClaim').addEventListener('click', async () => {
+  if (claimBusy || !gift || gift.status !== 'pending') return;
+  claimBusy = true; const b = $('bClaim'); b.disabled = true; b.classList.remove('glow'); b.textContent = T[LANG].claiming;
+  try {
+    const st = await claim();
+    const r = b.getBoundingClientRect(); fx.burst(r.left + r.width / 2, r.top, REDUCED ? 16 : 60, true);
+    claimBusy = false;
+    if (st === 'cancelled') { show('sEmpty'); return; }
+    renderStatus();
+  } catch (e) {
+    claimBusy = false; b.disabled = false; b.classList.add('glow'); b.textContent = T[LANG].claim;
+    const n = $('claimNote'); n.textContent = T[LANG].errClaim; setTimeout(() => { n.textContent = T[LANG].claimNote; }, 4500);
+  }
+});
+$('bFinal').addEventListener('click', startFinal);
+function startFinal() {
+  if (scene === 'final') return;
+  scene = 'final'; show('sFinal'); chime(true);
+  fx.celebrate();
+  [...$('sFinal').children].forEach((el, i) => { el.classList.remove('in'); setTimeout(() => el.classList.add('in'), 900 + i * (REDUCED ? 250 : 1000)); });
+}
+
+// ------------------------------------------------------------------ particles: drifting gold light, bursts, petals, the 54 assembling
+const fx = (() => {
+  const cv = $('fx'), g = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  const P = [];
+  const MAX = REDUCED ? 160 : 900;
+  function size() { dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  addEventListener('resize', size); size();
+  const COLORS = { gold: ['#ffe7b8', '#f3cf8e', '#ffd9a0'], rose: ['#ff9cc0', '#f7b6cb', '#e2628f'], petal: ['#c8204f', '#e8507a', '#f7a3bd', '#fff0f4', '#a3123c'] };
+  const pick = a => a[(Math.random() * a.length) | 0];
+  function add(p) { if (P.length < MAX) P.push(p); }
+  // ambient bokeh
+  for (let i = 0; i < (REDUCED ? 14 : 38); i++) add({ k: 'bokeh', x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 3.2, vx: (Math.random() - .5) * 6, vy: -4 - Math.random() * 10, a: .15 + Math.random() * .45, ph: Math.random() * 6.28, c: Math.random() < .75 ? pick(COLORS.gold) : pick(COLORS.rose), life: 1e9 });
+  function heart(x, y, s, rot) { g.save(); g.translate(x, y); g.rotate(rot); g.scale(s / 16, s / 16); g.beginPath(); g.moveTo(0, 5); g.bezierCurveTo(-8, -1, -9, -9, -4.5, -10); g.bezierCurveTo(-1.5, -10.6, 0, -8, 0, -6.5); g.bezierCurveTo(0, -8, 1.5, -10.6, 4.5, -10); g.bezierCurveTo(9, -9, 8, -1, 0, 5); g.fill(); g.restore(); }
+  function petal(x, y, s, rot, flip) { g.save(); g.translate(x, y); g.rotate(rot); g.scale(1, Math.max(.15, Math.abs(flip))); g.beginPath(); g.ellipse(0, 0, s * .55, s, 0, 0, 6.283); g.fill(); g.restore(); }
+  function burst(x, y, n, small) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * 6.283, sp = (small ? 60 : 110) + Math.random() * (small ? 160 : 320), t = Math.random();
+      const k = t < .35 ? 'heart' : t < .65 ? 'petal' : 'spark';
+      add({ k, x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - (small ? 80 : 160), g: k === 'spark' ? 60 : 110, drag: k === 'petal' ? 1.6 : 1.1, r: k === 'heart' ? 9 + Math.random() * 9 : k === 'petal' ? 5 + Math.random() * 6 : 1.2 + Math.random() * 2, rot: Math.random() * 6.28, vr: (Math.random() - .5) * 4, ph: Math.random() * 6.28, c: k === 'heart' ? pick(COLORS.rose) : k === 'petal' ? pick(COLORS.petal) : pick(COLORS.gold), a: 1, life: 2.2 + Math.random() * 2.2, age: 0 });
+    }
+  }
+  let flashA = 0;
+  function flash() { flashA = REDUCED ? .25 : .55; }
+  // gold particles that fly in and settle into the number, then the real number fades in over them
+  function assemble(text, rect) {
+    const c = document.createElement('canvas'), w = Math.ceil(rect.width), h = Math.ceil(rect.height);
+    if (w < 4 || h < 4) return;
+    c.width = w; c.height = h; const cg = c.getContext('2d');
+    const fs = parseFloat(getComputedStyle($('amt')).fontSize) || 150;
+    cg.font = `600 ${fs}px "Cormorant Garamond",Georgia,serif`; cg.textAlign = 'center'; cg.textBaseline = 'middle'; cg.fillStyle = '#fff'; cg.fillText(text, w / 2, h / 2 + fs * .04);
+    const d = cg.getImageData(0, 0, w, h).data, pts = [], step = REDUCED ? 7 : 4;
+    for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) if (d[(y * w + x) * 4 + 3] > 120) pts.push([rect.left + x, rect.top + y]);
+    pts.sort(() => Math.random() - .5);
+    pts.slice(0, REDUCED ? 120 : 520).forEach((p, i) => { const a = Math.random() * 6.283, r = Math.max(W, H) * (.35 + Math.random() * .4); add({ k: 'seek', x: W / 2 + Math.cos(a) * r, y: H / 2 + Math.sin(a) * r, tx: p[0], ty: p[1], r: 1 + Math.random() * 1.4, c: pick(COLORS.gold), a: 0, age: 0, del: Math.random() * .5, life: 3.4 }); });
+  }
+  let rain = 0;
+  function celebrate() { rain = REDUCED ? 6 : 26; const x = W / 2; for (let k = 0; k < 3; k++) setTimeout(() => burst(x + (k - 1) * W * .25, H * .35, REDUCED ? 15 : 60), k * 500); }
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    g.clearRect(0, 0, W, H);
+    if (rain > 0 && Math.random() < rain * dt) add({ k: 'fall', x: Math.random() * W, y: -12, vx: 0, vy: 24 + Math.random() * 30, r: 5 + Math.random() * 6, rot: Math.random() * 6.28, vr: (Math.random() - .5) * 2, ph: Math.random() * 6.28, c: Math.random() < .25 ? pick(COLORS.rose) : pick(COLORS.petal), a: .9, life: 1e9, heart: Math.random() < .18 });
+    for (let i = P.length - 1; i >= 0; i--) {
+      const p = P[i];
+      if (p.k === 'bokeh') {
+        p.x += (p.vx + Math.sin(now / 2000 + p.ph) * 4) * dt; p.y += p.vy * dt;
+        if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; } if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
+        const tw = .6 + .4 * Math.sin(now / 900 + p.ph);
+        g.globalAlpha = p.a * tw; g.fillStyle = p.c; g.shadowColor = p.c; g.shadowBlur = 10; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fill(); g.shadowBlur = 0;
+        continue;
+      }
+      if (p.k === 'seek') {
+        p.age += dt; const t = Math.min(1, Math.max(0, (p.age - p.del) / 1.6)), e = t * t * (3 - 2 * t);
+        const x = p.x + (p.tx - p.x) * e, y = p.y + (p.ty - p.y) * e;
+        const a = Math.min(1, p.age * 2) * (1 - Math.max(0, (p.age - 2.4) / 1));
+        if (p.age > p.life) { P.splice(i, 1); continue; }
+        g.globalAlpha = Math.max(0, a); g.fillStyle = p.c; g.shadowColor = '#ffcf8a'; g.shadowBlur = 6; g.beginPath(); g.arc(x, y, p.r, 0, 6.283); g.fill(); g.shadowBlur = 0;
+        continue;
+      }
+      if (p.k === 'fall') {
+        p.y += p.vy * dt; p.x += Math.sin(now / 1300 + p.ph) * 22 * dt; p.rot += p.vr * dt;
+        if (p.y > H + 20) { P.splice(i, 1); continue; }
+        g.globalAlpha = p.a; g.fillStyle = p.c;
+        if (p.heart) heart(p.x, p.y, p.r * 1.6, Math.sin(now / 900 + p.ph) * .3); else petal(p.x, p.y, p.r, p.rot, Math.sin(now / 500 + p.ph));
+        continue;
+      }
+      p.age += dt;
+      if (p.age > p.life) { P.splice(i, 1); continue; }
+      const f = Math.exp(-p.drag * dt);
+      p.vx *= f; p.vy = p.vy * f + p.g * dt; p.x += p.vx * dt + (p.k === 'petal' ? Math.sin(now / 400 + p.ph) * 18 * dt : 0); p.y += p.vy * dt; p.rot += p.vr * dt;
+      const a = Math.min(1, (p.life - p.age) / .8);
+      g.globalAlpha = Math.max(0, a); g.fillStyle = p.c;
+      if (p.k === 'heart') { g.shadowColor = p.c; g.shadowBlur = 12; heart(p.x, p.y, p.r, p.rot * .2); g.shadowBlur = 0; }
+      else if (p.k === 'petal') petal(p.x, p.y, p.r, p.rot, Math.sin(now / 300 + p.ph));
+      else { g.shadowColor = p.c; g.shadowBlur = 8; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fill(); g.shadowBlur = 0; }
+    }
+    if (flashA > 0) { g.globalAlpha = flashA; const gr = g.createRadialGradient(W / 2, H * .45, 0, W / 2, H * .45, Math.max(W, H) * .7); gr.addColorStop(0, '#fff6e6'); gr.addColorStop(.4, 'rgba(255,214,190,.6)'); gr.addColorStop(1, 'rgba(255,180,200,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); flashA = Math.max(0, flashA - dt * .45); }
+    g.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  return { burst, flash, assemble, celebrate };
+})();
+
+// ------------------------------------------------------------------ sound: optional music.mp3, a soft synthesized chime on opening
+let actx = null, soundOn = false;
+function chime(big) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = big ? [784, 988, 1175, 1568] : [880, 1319, 1760];
+    notes.forEach((f, i) => { const o = actx.createOscillator(), gn = actx.createGain(), t = actx.currentTime + i * .14; o.type = 'sine'; o.frequency.value = f; gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(.08, t + .02); gn.gain.exponentialRampToValueAtTime(.0001, t + 1.6); o.connect(gn); gn.connect(actx.destination); o.start(t); o.stop(t + 1.7); });
+  } catch (e) {}
+}
+const music = {
+  el: $('music'), ok: true, started: false,
+  firstTouch() { if (this.started) return; this.started = true; soundOn = true; this.play(); },
+  play() { soundOn = true; const p = this.el.play(); if (p && p.catch) p.catch(() => {}); this.icon(); },
+  pause() { soundOn = false; this.el.pause(); this.icon(); },
+  icon() { $('icoSound').innerHTML = soundOn ? '<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a8 8 0 0 1 0 11"/>' : '<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M17 10l4 4M21 10l-4 4"/>'; },
+};
+music.el.addEventListener('error', () => { music.ok = false; });
+$('bSound').addEventListener('click', () => { music.started = true; soundOn ? music.pause() : music.play(); });
+
+// ------------------------------------------------------------------ start
+(async () => {
+  applyLang();
+  const t0 = Date.now();
+  await loadGift();
+  await new Promise(r => setTimeout(r, Math.max(0, 1300 - (Date.now() - t0))));
+  if (!gift || gift.status === 'cancelled') { scene = 'empty'; show('sEmpty'); return; }
+  startIntro();
+})();
+}
+</script>
+</body>
+</html>

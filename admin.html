@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#170b11">
+<title>Gifts ⁵⁴ ♡ — Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 58C13 44 3 34 3 21 3 11.5 10.5 5 19 5c5.8 0 10 3 13 8 3-5 7.2-8 13-8 8.5 0 16 6.5 16 16 0 13-10 23-29 37z' fill='%23b0204e'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#170b11;--card:#24131c;--line:rgba(243,207,142,.16);--ink:#fbeef0;--soft:rgba(251,238,240,.65);--rose:#e9a2bd;--gold:#f0cf95;--ok:#8fd3a8;--warn:#f2b36b;--bad:#f08a8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 16px 40px}
+h1{margin:0 0 4px;font:600 24px/1.2 Georgia,serif;color:var(--gold)}
+.sub{color:var(--soft);margin:0 0 18px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
+input,textarea{width:100%;font:16px/1.4 inherit;color:var(--ink);background:#1b0e15;border:1px solid var(--line);border-radius:12px;padding:12px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--rose);outline-offset:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+button{appearance:none;border:0;cursor:pointer;min-height:44px;padding:0 16px;border-radius:12px;font:600 15px/1 inherit;color:#2a0614;background:linear-gradient(135deg,#ffe3b8,#e7a9bd)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.danger{background:transparent;color:var(--bad);border:1px solid rgba(240,138,138,.35)}
+button.go{background:linear-gradient(135deg,#bdf0cf,#8fd3a8)}
+button[disabled]{opacity:.5;cursor:default}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.gift{position:relative}
+.gift.focus{box-shadow:0 0 0 2px var(--rose)}
+.gift h3{margin:0;font-size:18px}
+.amt{font:600 22px/1 Georgia,serif;color:var(--gold);white-space:nowrap}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.b-pending{background:rgba(240,207,149,.14);color:var(--gold)}
+.b-claimed{background:rgba(242,179,107,.18);color:var(--warn)}
+.b-sent{background:rgba(143,211,168,.16);color:var(--ok)}
+.b-cancelled{background:rgba(255,255,255,.08);color:var(--soft)}
+.meta{margin:8px 0 12px;font-size:14px;color:var(--soft);display:grid;gap:2px}
+.meta b{color:var(--ink);font-weight:500}
+.alert{margin:8px 0;padding:10px 12px;border-radius:12px;background:rgba(242,179,107,.12);color:var(--warn);font-size:14px}
+.err{color:var(--bad);font-size:14px;min-height:1.2em;margin-top:8px}
+.link{direction:ltr;text-align:left;font-size:13px;color:var(--soft);overflow-wrap:anywhere;background:#1b0e15;border-radius:10px;padding:8px 10px;margin-bottom:10px}
+.hide{display:none!important}
+.empty{color:var(--soft);text-align:center;padding:24px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);background:#2e1823;border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:min(560px,94vw);padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div><h1>Gifts ⁵⁴ ♡</h1><p class="sub">لوحة تحكم الهدايا — لك أنت فقط</p></div><button class="ghost hide" id="bOut">خروج</button></div>
+
+  <section class="card" id="login">
+    <h3 style="margin:0 0 6px">تسجيل الدخول</h3>
+    <label for="em">البريد الإلكتروني</label><input id="em" type="email" autocomplete="username" dir="ltr">
+    <label for="pw">كلمة المرور</label><input id="pw" type="password" autocomplete="current-password" dir="ltr">
+    <div style="margin-top:14px"><button id="bIn" style="width:100%">دخول</button></div>
+    <p class="err" id="loginErr"></p>
+  </section>
+
+  <section class="hide" id="notAdmin"><div class="card"><p>دخلت بنجاح، لكن حسابك مو مضاف كمسؤول بعد. أرسل لـClaude هذا الرقم:</p><p class="link" id="uid"></p></div></section>
+
+  <section class="hide" id="dash">
+    <div class="card">
+      <h3 style="margin:0">هدية جديدة</h3>
+      <div class="row">
+        <div><label for="nRec">اسم المستلمة</label><input id="nRec" value="Amal"></div>
+        <div><label for="nAmt">القيمة (ريال)</label><input id="nAmt" type="number" inputmode="decimal" min="1" step="1" value="54" dir="ltr"></div>
+      </div>
+      <label for="nAr">الرسالة بالعربي (اختياري — كل سطر يظهر لحاله، والسطر اللي يبدأ بـ * يطلع بلون وردي)</label>
+      <textarea id="nAr" placeholder="اتركها فاضية لتظهر الرسالة الأصلية"></textarea>
+      <label for="nEn">الرسالة بالإنجليزي (اختياري)</label>
+      <textarea id="nEn" dir="ltr" placeholder="Leave empty to use the original letter"></textarea>
+      <div style="margin-top:14px"><button id="bCreate" style="width:100%">إنشاء الهدية ♡</button></div>
+      <p class="err" id="createErr"></p>
+    </div>
+    <div class="top"><h3 style="margin:0">الهدايا</h3><button class="ghost" id="bRefresh">تحديث</button></div>
+    <div id="list"></div>
+  </section>
+</div>
+<dialog id="dlg">
+  <h3 style="margin:0">تعديل الهدية</h3>
+  <label for="eRec">اسم المستلمة</label><input id="eRec">
+  <label for="eAmt">القيمة (تتعدل فقط قبل طلب الاستلام)</label><input id="eAmt" type="number" min="1" step="1" dir="ltr">
+  <label for="eAr">الرسالة بالعربي</label><textarea id="eAr"></textarea>
+  <label for="eEn">الرسالة بالإنجليزي</label><textarea id="eEn" dir="ltr"></textarea>
+  <div class="row" style="margin-top:14px"><button id="eSave">حفظ</button><button class="ghost" id="eClose">إلغاء</button></div>
+  <p class="err" id="eErr"></p>
+</dialog>
+<div class="toast" id="toast"></div>
+<script>
+// public values only - the same two as in index.html
+const CONFIG = { SUPABASE_URL: 'https://vgaxpblwzkneguokrhrv.supabase.co', SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZnYXhwYmx3emtuZWd1b2tyaHJ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjM5MzMsImV4cCI6MjExMjQ5OTkzM30.Y7Gw01QgtJwVFPceYzEHEyPeaoYsdbsfMxBH_PDq384' };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const focusId = new URLSearchParams(location.search).get('focus');
+const SITE = location.href.replace(/[^/]*([?#].*)?$/, '');
+const STATUS = { pending: 'جاهزة للاستلام', claimed: 'طلبت الاستلام — حوّل لها', sent: 'تم الإرسال', cancelled: 'ملغاة' };
+let sb = null, gifts = [], editing = null, timer = 0;
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); }
+const fmt = d => d ? new Date(d).toLocaleString('ar-SA-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
+if (!CONFIG.SUPABASE_URL || !window.supabase) { $('loginErr').textContent = 'اللوحة لسا ما انربطت بـSupabase.'; $('bIn').disabled = true; }
+else sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+
+async function enter() {
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) { show('login'); return; }
+  $('bOut').classList.remove('hide');
+  const { data: me } = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
+  if (!me) { $('uid').textContent = user.id; show('notAdmin'); return; }
+  show('dash'); load(); clearInterval(timer); timer = setInterval(load, 15000);
+}
+function show(id) { ['login', 'notAdmin', 'dash'].forEach(s => $(s).classList.toggle('hide', s !== id)); }
+$('bIn').onclick = async () => {
+  $('loginErr').textContent = ''; $('bIn').disabled = true;
+  const { error } = await sb.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
+  $('bIn').disabled = false;
+  if (error) { $('loginErr').textContent = 'البريد أو كلمة المرور غير صحيحة.'; return; }
+  $('pw').value = ''; enter();
+};
+$('bOut').onclick = async () => { await sb.auth.signOut(); clearInterval(timer); $('bOut').classList.add('hide'); show('login'); };
+
+async function load() {
+  const { data, error } = await sb.from('gifts').select('*').order('created_at', { ascending: false }).limit(100);
+  if (error) { $('list').innerHTML = `<p class="empty">ما قدرت أجيب الهدايا: ${esc(error.message)}</p>`; return; }
+  gifts = data; render();
+}
+function render() {
+  if (!gifts.length) { $('list').innerHTML = '<p class="empty">ما فيه هدايا بعد ♡</p>'; return; }
+  $('list').innerHTML = gifts.map(g => {
+    const link = `${SITE}?g=${g.token}`;
+    return `<article class="card gift ${g.id === focusId ? 'focus' : ''}" id="g-${esc(g.id)}">
+      <div class="top" style="margin:0"><h3>${esc(g.recipient_name)} <span class="badge b-${esc(g.status)}">${STATUS[g.status] || esc(g.status)}</span></h3><span class="amt" dir="ltr">${Number(g.amount)} ${esc(g.currency)}</span></div>
+      <div class="meta"><span>أنشئت: <b>${fmt(g.created_at)}</b></span><span>طلب الاستلام: <b>${fmt(g.claimed_at)}</b></span><span>الإرسال: <b>${fmt(g.sent_at)}</b></span></div>
+      ${g.status === 'claimed' && g.notify_error ? `<p class="alert">ما وصلك إشعار تيليجرام لهذي الهدية (${esc(g.notify_error)}) — بس طلب الاستلام محفوظ.</p>` : ''}
+      ${g.status === 'claimed' ? '<p class="alert">حوّل المبلغ من برق أولًا، وبعدين اضغط «تأكيد الإرسال».</p>' : ''}
+      ${g.status !== 'cancelled' ? `<p class="link">${esc(link)}</p>` : ''}
+      <div class="row">
+        ${g.status !== 'cancelled' ? `<button class="ghost" data-a="copy" data-id="${esc(g.id)}">نسخ الرابط</button>` : ''}
+        ${g.status === 'claimed' ? `<button class="go" data-a="sent" data-id="${esc(g.id)}">تأكيد الإرسال ✓</button>` : ''}
+        ${g.status === 'pending' || g.status === 'claimed' ? `<button class="ghost" data-a="edit" data-id="${esc(g.id)}">تعديل</button><button class="danger" data-a="cancel" data-id="${esc(g.id)}">إلغاء</button>` : ''}
+      </div></article>`;
+  }).join('');
+  if (focusId) { const el = $('g-' + focusId); if (el && !render.done) { el.scrollIntoView({ block: 'center' }); render.done = true; } }
+}
+$('list').onclick = async e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const g = gifts.find(x => x.id === b.dataset.id); if (!g) return;
+  const a = b.dataset.a;
+  if (a === 'copy') { const link = `${SITE}?g=${g.token}`; try { await navigator.clipboard.writeText(link); toast('تم نسخ الرابط ♡'); } catch { prompt('انسخ الرابط:', link); } return; }
+  if (a === 'edit') { editing = g; $('eRec').value = g.recipient_name; $('eAmt').value = g.amount; $('eAmt').disabled = g.status !== 'pending'; $('eAr').value = g.message_ar || ''; $('eEn').value = g.message_en || ''; $('eErr').textContent = ''; $('dlg').showModal(); return; }
+  const msg = a === 'sent' ? `تأكد إنك حوّلت ${Number(g.amount)} ريال لـ${g.recipient_name} من برق. أأكد الإرسال؟` : 'إلغاء هذي الهدية؟ الرابط ما راح يشتغل بعدها.';
+  if (!confirm(msg)) return;
+  b.disabled = true;
+  const { error } = await sb.rpc('admin_set_status', { p_id: g.id, p_status: a === 'sent' ? 'sent' : 'cancelled' });
+  if (error) { toast('ما تم: ' + error.message); b.disabled = false; return; }
+  toast(a === 'sent' ? 'تم التأكيد ♡ صفحتها بتتحدث لحالها' : 'تم الإلغاء'); load();
+};
+$('eClose').onclick = () => $('dlg').close();
+$('eSave').onclick = async () => {
+  if (!editing) return;
+  const { error } = await sb.rpc('admin_update_gift', { p_id: editing.id, p_recipient: $('eRec').value, p_amount: Number($('eAmt').value) || null, p_message_ar: $('eAr').value, p_message_en: $('eEn').value });
+  if (error) { $('eErr').textContent = error.message; return; }
+  $('dlg').close(); toast('تم الحفظ'); load();
+};
+$('bCreate').onclick = async () => {
+  $('createErr').textContent = '';
+  const amount = Number($('nAmt').value);
+  if (!(amount > 0)) { $('createErr').textContent = 'اكتب قيمة صحيحة.'; return; }
+  $('bCreate').disabled = true;
+  const { error } = await sb.from('gifts').insert({ recipient_name: $('nRec').value.trim() || 'Amal', amount, message_ar: $('nAr').value.trim() || null, message_en: $('nEn').value.trim() || null });
+  $('bCreate').disabled = false;
+  if (error) { $('createErr').textContent = error.message; return; }
+  $('nAr').value = ''; $('nEn').value = ''; toast('انشأت الهدية ♡ انسخ رابطها من القائمة'); load();
+};
+$('bRefresh').onclick = load;
+if (sb) enter();
+}
+</script>
+</body>
+</html>
