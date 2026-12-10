@@ -107,10 +107,20 @@ let sb = null, gifts = [], editing = null, timer = 0;
 function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); }
 const fmt = d => d ? new Date(d).toLocaleString('ar-SA-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
 if (!CONFIG.SUPABASE_URL || !window.supabase) { $('loginErr').textContent = 'اللوحة لسا ما انربطت بـSupabase.'; $('bIn').disabled = true; }
-else sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+else {
+  // some in-app browsers (Telegram, Instagram) block or wipe localStorage - keep the session in memory there
+  const mem = {};
+  const store = {
+    getItem: k => { try { const v = localStorage.getItem(k); if (v !== null) return v; } catch {} return k in mem ? mem[k] : null; },
+    setItem: (k, v) => { mem[k] = v; try { localStorage.setItem(k, v); } catch {} },
+    removeItem: k => { delete mem[k]; try { localStorage.removeItem(k); } catch {} },
+  };
+  sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, { auth: { storage: store, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, lock: async (_n, _t, fn) => await fn() } });
+}
 
-async function enter() {
-  const { data: { user } } = await sb.auth.getUser();
+async function enter(known) {
+  let user = known || null;
+  if (!user) { const { data } = await sb.auth.getSession(); user = data?.session?.user || null; }
   if (!user) { show('login'); return; }
   $('bOut').classList.remove('hide');
   const { data: me } = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
@@ -119,11 +129,14 @@ async function enter() {
 }
 function show(id) { ['login', 'notAdmin', 'dash'].forEach(s => $(s).classList.toggle('hide', s !== id)); }
 $('bIn').onclick = async () => {
-  $('loginErr').textContent = ''; $('bIn').disabled = true;
-  const { error } = await sb.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
+  if ($('bIn').disabled) return;
+  const email = $('em').value.trim(), password = $('pw').value;
+  if (!email || !password) { $('loginErr').textContent = 'اكتب البريد وكلمة المرور.'; return; }
+  $('loginErr').textContent = 'جاري الدخول…'; $('bIn').disabled = true;
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
   $('bIn').disabled = false;
   if (error) { $('loginErr').textContent = 'البريد أو كلمة المرور غير صحيحة.'; return; }
-  $('pw').value = ''; enter();
+  $('pw').value = ''; $('loginErr').textContent = ''; enter(data.user);
 };
 $('bOut').onclick = async () => { await sb.auth.signOut(); clearInterval(timer); $('bOut').classList.add('hide'); show('login'); };
 
