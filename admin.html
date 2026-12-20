@@ -16,9 +16,9 @@ h1{margin:0 0 4px;font:600 24px/1.2 Georgia,serif;color:var(--gold)}
 .sub{color:var(--soft);margin:0 0 18px;font-size:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
 label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
-input,textarea{width:100%;font:16px/1.4 inherit;color:var(--ink);background:#1b0e15;border:1px solid var(--line);border-radius:12px;padding:12px}
+input,textarea,select{width:100%;font:16px/1.4 inherit;color:var(--ink);background:#1b0e15;border:1px solid var(--line);border-radius:12px;padding:12px}
 textarea{min-height:110px;resize:vertical}
-input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--rose);outline-offset:1px}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--rose);outline-offset:1px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .row>*{flex:1 1 140px}
 button{appearance:none;border:0;cursor:pointer;min-height:44px;padding:0 16px;border-radius:12px;font:600 15px/1 inherit;color:#2a0614;background:linear-gradient(135deg,#ffe3b8,#e7a9bd)}
@@ -66,9 +66,11 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <section class="hide" id="dash">
     <div class="card">
       <h3 style="margin:0">هدية جديدة</h3>
+      <label for="nTheme">شكل الهدية</label>
+      <select id="nTheme"><option value="bouquet">باقة الورد ثلاثية الأبعاد والفراشة 💐</option><option value="box">صندوق الهدية ⁵⁴</option></select>
       <div class="row">
         <div><label for="nRec">اسم المستلمة</label><input id="nRec" value="Amal"></div>
-        <div><label for="nAmt">القيمة (ريال)</label><input id="nAmt" type="number" inputmode="decimal" min="1" step="1" value="54" dir="ltr"></div>
+        <div><label for="nAmt">القيمة (ريال)</label><input id="nAmt" type="number" inputmode="decimal" min="1" step="1" value="100" dir="ltr"></div>
       </div>
       <label for="nAr">الرسالة بالعربي (اختياري — كل سطر يظهر لحاله، والسطر اللي يبدأ بـ * يطلع بلون وردي)</label>
       <textarea id="nAr" placeholder="اتركها فاضية لتظهر الرسالة الأصلية"></textarea>
@@ -102,6 +104,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const focusId = new URLSearchParams(location.search).get('focus');
 const SITE = location.href.replace(/[^/]*([?#].*)?$/, '');
+const giftLink = g => `${SITE}${g.theme === 'bouquet' ? 'bouquet.html' : ''}?g=${g.token}`;
 const STATUS = { pending: 'جاهزة للاستلام', claimed: 'طلبت الاستلام — حوّل لها', sent: 'تم الإرسال', cancelled: 'ملغاة' };
 let sb = null, gifts = [], editing = null, timer = 0;
 function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); }
@@ -148,9 +151,9 @@ async function load() {
 function render() {
   if (!gifts.length) { $('list').innerHTML = '<p class="empty">ما فيه هدايا بعد ♡</p>'; return; }
   $('list').innerHTML = gifts.map(g => {
-    const link = `${SITE}?g=${g.token}`;
+    const link = giftLink(g);
     return `<article class="card gift ${g.id === focusId ? 'focus' : ''}" id="g-${esc(g.id)}">
-      <div class="top" style="margin:0"><h3>${esc(g.recipient_name)} <span class="badge b-${esc(g.status)}">${STATUS[g.status] || esc(g.status)}</span></h3><span class="amt" dir="ltr">${Number(g.amount)} ${esc(g.currency)}</span></div>
+      <div class="top" style="margin:0"><h3>${esc(g.recipient_name)} ${g.theme === 'bouquet' ? '💐' : '🎁'} <span class="badge b-${esc(g.status)}">${STATUS[g.status] || esc(g.status)}</span></h3><span class="amt" dir="ltr">${Number(g.amount)} ${esc(g.currency)}</span></div>
       <div class="meta"><span>أنشئت: <b>${fmt(g.created_at)}</b></span><span>طلب الاستلام: <b>${fmt(g.claimed_at)}</b></span><span>الإرسال: <b>${fmt(g.sent_at)}</b></span></div>
       ${g.status === 'claimed' && g.notify_error ? `<p class="alert">ما وصلك إشعار تيليجرام لهذي الهدية (${esc(g.notify_error)}) — بس طلب الاستلام محفوظ.</p>` : ''}
       ${g.status === 'claimed' ? '<p class="alert">حوّل المبلغ من برق أولًا، وبعدين اضغط «تأكيد الإرسال».</p>' : ''}
@@ -167,7 +170,7 @@ $('list').onclick = async e => {
   const b = e.target.closest('button[data-a]'); if (!b) return;
   const g = gifts.find(x => x.id === b.dataset.id); if (!g) return;
   const a = b.dataset.a;
-  if (a === 'copy') { const link = `${SITE}?g=${g.token}`; try { await navigator.clipboard.writeText(link); toast('تم نسخ الرابط ♡'); } catch { prompt('انسخ الرابط:', link); } return; }
+  if (a === 'copy') { const link = giftLink(g); try { await navigator.clipboard.writeText(link); toast('تم نسخ الرابط ♡'); } catch { prompt('انسخ الرابط:', link); } return; }
   if (a === 'edit') { editing = g; $('eRec').value = g.recipient_name; $('eAmt').value = g.amount; $('eAmt').disabled = g.status !== 'pending'; $('eAr').value = g.message_ar || ''; $('eEn').value = g.message_en || ''; $('eErr').textContent = ''; $('dlg').showModal(); return; }
   const msg = a === 'sent' ? `تأكد إنك حوّلت ${Number(g.amount)} ريال لـ${g.recipient_name} من برق. أأكد الإرسال؟` : 'إلغاء هذي الهدية؟ الرابط ما راح يشتغل بعدها.';
   if (!confirm(msg)) return;
@@ -188,7 +191,7 @@ $('bCreate').onclick = async () => {
   const amount = Number($('nAmt').value);
   if (!(amount > 0)) { $('createErr').textContent = 'اكتب قيمة صحيحة.'; return; }
   $('bCreate').disabled = true;
-  const { error } = await sb.from('gifts').insert({ recipient_name: $('nRec').value.trim() || 'Amal', amount, message_ar: $('nAr').value.trim() || null, message_en: $('nEn').value.trim() || null });
+  const { error } = await sb.from('gifts').insert({ recipient_name: $('nRec').value.trim() || 'Amal', amount, theme: $('nTheme').value === 'box' ? 'box' : 'bouquet', message_ar: $('nAr').value.trim() || null, message_en: $('nEn').value.trim() || null });
   $('bCreate').disabled = false;
   if (error) { $('createErr').textContent = error.message; return; }
   $('nAr').value = ''; $('nEn').value = ''; toast('انشأت الهدية ♡ انسخ رابطها من القائمة'); load();
