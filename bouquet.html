@@ -52,6 +52,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 .l-hl{font:700 clamp(19px,5.1vw,23px)/1.85 'Amiri',serif;color:#E5334A;margin:0}
 .l-gold{font:700 clamp(19px,5.1vw,23px)/1.85 'Amiri',serif;margin:0;background:linear-gradient(120deg,#F5EDE6,#F2CFC8 50%,#E5334A);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(200,16,46,.35))}
 .l-gap{height:14px}
+.l-gen{font:italic 500 clamp(20px,5.4vw,24px)/1.55 'Cormorant Garamond',Georgia,serif;color:#F5EDE6;margin:2px auto 0;max-width:30ch;text-wrap:balance;overflow-wrap:break-word}
+.l-gen b{font-weight:600;color:#E5334A;text-shadow:0 0 12px rgba(200,16,46,.45)}
 .l-54{font:600 30px/1.2 'Cormorant Garamond',serif;color:var(--gold);margin:20px 0 4px;letter-spacing:.08em;text-shadow:0 0 18px rgba(200,16,46,.6)}
 .l-sig{font:400 clamp(28px,7.5vw,36px)/1.3 'Great Vibes',cursive;color:var(--gold2);margin:0 0 6px}
 #sLetter .acts{margin:22px 0 4px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
@@ -139,6 +141,14 @@ html[lang=en] .vcap{font:italic 600 clamp(23px,6.2vw,29px)/1.4 'Cormorant Garamo
 }
 @media (prefers-reduced-motion:reduce){.reveal{transition-duration:.4s}.btn::after,.bfly,.bfly .w,.deck .glow,.sheen{animation:none}.arm{transition-duration:.5s}}
 .nogl #gl{display:none}
+/* our song's words beside the bouquet (vinyl scene) */
+#lyr{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+.lyr{position:absolute;margin:0;font:italic 600 18px/1.3 'Cormorant Garamond','Amiri',Georgia,serif;color:#F5EDE6;text-align:center;text-wrap:balance;overflow-wrap:break-word;letter-spacing:.015em;
+  text-shadow:0 0 16px rgba(200,16,46,.55),0 0 2px rgba(0,0,0,.95),0 2px 12px rgba(0,0,0,.9);will-change:opacity,transform,filter}
+.lyr.ar{font-family:'Amiri',serif;font-style:normal;font-weight:700;line-height:1.55;letter-spacing:0}
+.lyr .w{display:inline-block;will-change:opacity,transform}
+.lyr.fb{padding:4px 12px;border-radius:14px;background:radial-gradient(closest-side,rgba(8,8,8,.62),rgba(8,8,8,0))}
+#lyMeasure{position:fixed;left:-9999px;top:0;visibility:hidden;pointer-events:none}
 </style>
 </head>
 <body>
@@ -223,6 +233,8 @@ html[lang=en] .vcap{font:italic 600 clamp(23px,6.2vw,29px)/1.4 'Cormorant Garamo
 <section class="scene" id="sEmpty"><p data-t="empty"></p></section>
 
 <audio id="music" loop preload="auto" playsinline></audio>
+<div id="lyr" aria-hidden="true"></div>
+<div id="lyMeasure" class="lyr" aria-hidden="true"></div>
 
 <script>
 // ------------------------------------------------------------------ connection (public values only — the secret keys live in Supabase, never here)
@@ -266,6 +278,8 @@ const T = {
       ['gap'],
       ['hl', 'شلون ما أحبك وانتي سبب ابتسامتي كل يوم 🥹❣️'],
       ['hl', 'أحبك لذاتك ولروحك ولكل تفاصيلك الجميلة يا جميلتي'],
+      ['gap'],
+      ['gen', 'Your General is yours alone to command, my Boss, and he loves every version of you ♡'],
       ['n54', '54 ♡'],
       ['sig', 'For My Amal, With All My Love.'],
     ],
@@ -300,6 +314,8 @@ const T = {
       ['gap'],
       ['hl', 'How could I not love you, when you are the reason I smile every day 🥹❣️'],
       ['hl', 'I love you for who you are, for your soul, and for every beautiful detail of you, my beautiful one'],
+      ['gap'],
+      ['gen', 'Your General is yours alone to command, my Boss, and he loves every version of you ♡'],
       ['n54', '54 ♡'],
       ['sig', 'For My Amal, With All My Love.'],
     ],
@@ -361,8 +377,9 @@ function renderLetter(keep) {
   lines.forEach(([k, s]) => {
     const el = document.createElement(k === 'gap' ? 'div' : 'p');
     el.className = 'l-' + k + (k === 'gap' ? '' : ' reveal');
-    if (k === 'n54' || k === 'sig') el.classList.add('ltr');
-    if (s) el.textContent = s;
+    if (k === 'n54' || k === 'sig' || k === 'gen') el.classList.add('ltr');
+    if (k === 'gen' && s) s.split(/\b(General|Boss)\b/).forEach(part => { if (part === 'General' || part === 'Boss') { const b = document.createElement('b'); b.textContent = part; el.appendChild(b); } else if (part) el.appendChild(document.createTextNode(part)); });
+    else if (s) el.textContent = s;
     if (k !== 'gap') { el.dataset.i = idx++; if (keep && idx <= letterShown) el.classList.add('in'); }
     box.appendChild(el);
   });
@@ -1237,6 +1254,208 @@ window.__bq = { get state() { return { scene, status, n: NPTS, buildMs: Math.rou
     t(v) { started = true; asm.on = true; asm.t = v; asm.dir = 0; }, fly(v) { flyClock = v; }, land(w) { bfly.w = w; bfly.wT = w; bfly.k = 1; },
     foil(v) { buildFoil(); foilOn = true; foilT = v; }, scene(id) { show(id); }, yaw(v, p) { cam.yaw = v; if (p !== undefined) cam.pitch = p; cam.yawV = 0; lastTouch = performance.now() + 1e9; },
     zoom(u) { cam.user = u; }, snapCam() { cam.sx = cam.tSx; cam.sy = cam.tSy; cam.hh = cam.tHH; cam.hw = cam.tHW; cam.dim = cam.tDim; }, freezeFly(on) { bfly.frozen = on; } } };
+// =================================================================== OUR SONG'S WORDS, beside the bouquet, in time with the record
+// Read from lyrics.lrc and lyrics-fx.json next to this page (Osama uploads them himself). If either is missing, nothing shows and nothing breaks.
+// The times in lyrics.lrc are final: no offset is added here.
+const LY = { lines: [], set: { offset: 0, fadeIn: .45, fadeOut: .6, overlap: .35, stagger: .05, scale: 1, first: 'R', maxHold: 5.5 }, els: new Map(), ready: false };
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const eff = L0 => L0.t + LY.set.offset;
+
+function parseLRC(src) {
+  const out = [], meta = []; let off = null;
+  String(src || '').replace(/\r/g, '').split('\n').forEach(raw => {
+    let line = raw.trim(); if (!line) return;
+    const tag = line.match(/^\[([A-Za-z#]+)\s*:(.*)\]$/);
+    if (tag) { if (tag[1].toLowerCase() === 'offset') { const v = parseFloat(tag[2]); if (isFinite(v)) off = v; } else meta.push(line); return; }
+    const times = []; let m;
+    const re = /^\[(\d{1,3}):(\d{1,2}(?:[.:]\d{1,3})?)\]/;
+    while ((m = line.match(re))) { times.push(Number(m[1]) * 60 + Number(m[2].replace(':', '.'))); line = line.slice(m[0].length); }
+    const text = line.replace(/<\d{1,3}:\d{1,2}(?:[.:]\d{1,3})?>/g, '').trim();
+    if (times.length) times.forEach(t => out.push({ t, d: null, side: 'auto', text, sel: false }));
+    else out.push({ t: null, d: null, side: 'auto', text, sel: false });
+  });
+  const timed = out.filter(x => x.t !== null).sort((a, b) => a.t - b.t), untimed = out.filter(x => x.t === null);
+  return { lines: timed.concat(untimed), meta, off };
+}
+function nextIdx(i) { const s = eff(LY.lines[i]); let best = -1, bs = 1e9; LY.lines.forEach((l, j) => { if (j === i || l.t === null) return; const e = eff(l); if (e > s + 1e-6 && e < bs) { bs = e; best = j; } }); return best; }
+function autoDur(i) { const L0 = LY.lines[i], s = eff(L0), n = nextIdx(i); const e = n < 0 ? s + LY.set.maxHold : Math.min(eff(LY.lines[n]) + LY.set.overlap, s + LY.set.maxHold); return Math.max(.4, e - s); }
+function durOf(i) { const L0 = LY.lines[i]; return L0.d == null ? autoDur(i) : L0.d; }
+function materialize() { LY.lines.forEach((l, i) => { if (l.t !== null && l.d == null) l.d = Number(f2(autoDur(i))); }); }
+function order(i) { const s = eff(LY.lines[i]); let k = 0; LY.lines.forEach((l, j) => { if (l.t !== null && l.text && (eff(l) < s - 1e-6 || (Math.abs(eff(l) - s) < 1e-6 && j < i))) k++; }); return k; }
+function sideOf(i) { const L0 = LY.lines[i]; if (L0.side === 'R' || L0.side === 'L') return L0.side; const even = order(i) % 2 === 0; return (even === (LY.set.first === 'R')) ? 'R' : 'L'; }
+// ------------------------------------------------------------------ where the bouquet is on screen (so the words never cover it)
+let PROF = null;
+function buildProfile() {
+  let y0 = 1e9, y1 = -1e9; for (let i = 1; i < POS.length; i += 3) { const y = POS[i]; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const Ls = landSpot(), by0 = Ls.p[1] - .1, by1 = Ls.p[1] + .2; y0 = Math.min(y0, by0); y1 = Math.max(y1, by1);
+  const NB = 64, r = new Float32Array(NB), bin = y => clamp(Math.floor((y - y0) / (y1 - y0) * NB), 0, NB - 1);
+  for (let i = 0; i < POS.length; i += 12) { const rr = Math.hypot(POS[i], POS[i + 2]), b = bin(POS[i + 1]); if (rr > r[b]) r[b] = rr; }
+  const rb = Math.hypot(Ls.p[0], Ls.p[2]) + .2; for (let b = bin(by0); b <= bin(by1); b++) r[b] = Math.max(r[b], rb);   // the butterfly resting on a lily
+  const r2 = new Float32Array(NB); for (let b = 0; b < NB; b++) r2[b] = r[b] > 0 ? Math.max(r[b], r[b - 1] || 0, r[b + 1] || 0) + .045 : 0;
+  PROF = { y0, y1, NB, r: r2 };
+}
+function projector() {
+  const asp = W / H, dist = Math.max(1.2 / (TANV * cam.hh), 1.06 / (TANV * asp * cam.hw)) * cam.user;
+  const m = m4.mul(m4.persp(FOV, asp, .05, 40), m4.mul(m4.tr(0, .06, -dist), m4.rotX(cam.pitch)));
+  return (x, y, z) => { const cx = m[0] * x + m[4] * y + m[8] * z + m[12], cy = m[1] * x + m[5] * y + m[9] * z + m[13], cw = m[3] * x + m[7] * y + m[11] * z + m[15];
+    return [((cx / cw + cam.sx) + 1) / 2 * innerWidth, (1 - (cy / cw + cam.sy)) / 2 * innerHeight]; };
+}
+const RS = 4;
+function silhouette() {
+  if (!PROF) buildProfile();
+  const pr = projector(), n = Math.ceil(innerHeight / RS) + 1, mn = new Float32Array(n).fill(1e9), mx = new Float32Array(n).fill(-1e9);
+  const { y0, y1, NB, r } = PROF;
+  for (let b = 0; b < NB; b++) {
+    if (r[b] <= 0) continue;
+    let lo = 1e9, hi = -1e9, top = 1e9, bot = -1e9;
+    for (const Y of [y0 + b / NB * (y1 - y0), y0 + (b + 1) / NB * (y1 - y0)]) for (let a = 0; a < 20; a++) {
+      const th = a / 20 * 6.2832, p = pr(r[b] * Math.cos(th), Y, r[b] * Math.sin(th));
+      lo = Math.min(lo, p[0]); hi = Math.max(hi, p[0]); top = Math.min(top, p[1]); bot = Math.max(bot, p[1]);
+    }
+    for (let k = Math.max(0, Math.floor(top / RS) - 3); k <= Math.min(n - 1, Math.ceil(bot / RS) + 3); k++) { mn[k] = Math.min(mn[k], lo); mx[k] = Math.max(mx[k], hi); }
+  }
+  let first = -1, last = -1; for (let k = 0; k < n; k++) if (mx[k] > -1e8) { if (first < 0) first = k; last = k; }
+  return { n, mn, mx, top: first * RS, bot: last * RS };
+}
+function obstacles(skipIdx, side, newStart) {
+  const out = [];
+  const add = el => { if (!el) return; const r = el.getBoundingClientRect(); if (r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden' && el.offsetParent !== null) out.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom }); };
+  ['deck', 'vcap', 'bToGift', 'vBackRow', 'bLang'].forEach(id => add($(id)));
+  LY.els.forEach((o, j) => { if (j !== skipIdx && o.side === side && o.kill === null && o.end > newStart + .5) out.push({ left: o.x, right: o.x + o.w, top: o.y, bottom: o.y + o.h }); });
+  return out;
+}
+function laneRow(sil, k, side, obs) {
+  const Wd = innerWidth, m = 14, PAD = 12, y = k * RS; let lo, hi;
+  if (k < sil.n && sil.mx[k] > -1e8) { if (side > 0) { lo = sil.mx[k] + PAD; hi = Wd - m; } else { lo = m; hi = sil.mn[k] - PAD; } }
+  else if (side > 0) { lo = Wd / 2 + 8; hi = Wd - m; } else { lo = m; hi = Wd / 2 - 8; }
+  for (const o of obs) {
+    if (y < o.top - 6 || y > o.bottom + 6) continue;
+    if (o.right <= lo || o.left >= hi) continue;                         // not in the way
+    if (side > 0) { if (o.left <= lo + 1) lo = o.right + 6; else hi = o.left - 6; }   // keep the part next to the bouquet
+    else { if (o.right >= hi - 1) hi = o.left - 6; else lo = o.right + 6; }
+  }
+  return [lo, hi];
+}
+const mCache = new Map();
+function measure(text, f, w, ar) {
+  const key = f + '|' + Math.round(w) + '|' + (ar ? 1 : 0) + '|' + text; if (mCache.has(key)) return mCache.get(key);
+  const el = $('lyMeasure'); el.className = 'lyr' + (ar ? ' ar' : ''); el.style.fontSize = f + 'px'; el.style.width = w + 'px'; el.textContent = text;
+  const h = el.offsetHeight; if (mCache.size > 4000) mCache.clear(); mCache.set(key, h); return h;
+}
+const isAr = s => /[\u0600-\u06FF]/.test(s);
+function place(i) {
+  const L0 = LY.lines[i], side = sideOf(i) === 'R' ? 1 : -1, text = L0.text, ar = isAr(text);
+  const sil = silhouette(), obs = obstacles(i, side === 1 ? 'R' : 'L', eff(L0)), Hh = innerHeight;
+  const minTop = Math.max(10, $('bLang').getBoundingClientRect().bottom + 6);
+  const span = sil.bot > sil.top ? [sil.top, sil.bot] : [Hh * .15, Hh * .45];
+  const anchor = span[0] + (span[1] - span[0]) * (side > 0 ? .44 : .64);
+  const base = clamp(innerWidth * .05, 16, 23) * LY.set.scale;
+  const fits = (f, y0) => {                                                  // can the line sit here with font f?
+    let w = 0, L = 0, R = 0;
+    const rows = h => { let lo = -1e9, hi = 1e9; for (let k = Math.floor(y0 / RS); k <= Math.ceil((y0 + h) / RS); k++) { const [a, b] = laneRow(sil, k, side, obs); lo = Math.max(lo, a); hi = Math.min(hi, b); } return [lo, hi]; };
+    [L, R] = rows(f * 2.7); w = Math.floor((R - L) / 8) * 8; if (w < Math.max(70, f * 3.6)) return null;
+    let h = measure(text, f, w, ar);
+    if (y0 + h > Hh - 8) return null;
+    [L, R] = rows(h); if (R - L < w - 1) { w = Math.floor((R - L) / 8) * 8; if (w < Math.max(70, f * 3.6)) return null; h = measure(text, f, w, ar); [L, R] = rows(h); if (R - L < w - 1) return null; }
+    return { x: L, w, h, y: y0, f };
+  };
+  // try a few sizes; prefer big, few lines, and close to the lane's home height
+  let best = null;
+  const fTop = Math.round(base);
+  for (let f = fTop; f >= 13; f--) {
+    if (best && f < fTop - 4) break;
+    for (let y0 = minTop; y0 < Hh - 20; y0 += 5) {
+      const c = fits(f, y0); if (!c) continue;
+      const lines = Math.max(1, Math.round(c.h / (f * (ar ? 1.55 : 1.3))));
+      const cost = Math.abs(y0 + c.h / 2 - anchor) / Hh + (fTop - f) * .07 + Math.max(0, lines - 2) * .2;
+      if (!best || cost < best.cost) best = { ...c, cost };
+    }
+  }
+  if (best) return { ...best, side: side > 0 ? 'R' : 'L', ar, fb: false };
+  // no room anywhere beside the bouquet: centred just above the record player, on a soft shadow (counted as a warning)
+  LY.fallbacks++;
+  const deckTop = $('deck').getBoundingClientRect().top || Hh * .5, f = 15, w = Math.min(innerWidth - 40, 340), h = measure(text, f, w, ar);
+  return { x: (innerWidth - w) / 2, w, h, y: Math.max(minTop, deckTop - h - 10), f, side: side > 0 ? 'R' : 'L', ar, fb: true };
+}
+
+// ------------------------------------------------------------------ the stage: words fade in word by word, cross-fade, drift out
+function makeEl(i) {
+  const L0 = LY.lines[i], p = place(i), el = document.createElement('p');
+  el.className = 'lyr' + (p.ar ? ' ar' : '') + (p.fb ? ' fb' : ''); el.dir = 'auto';
+  el.style.cssText = `left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px;width:${p.w.toFixed(1)}px;font-size:${p.f}px;opacity:0`;
+  const words = [];
+  L0.text.split(/(\s+)/).forEach(part => { if (!part) return; if (/^\s+$/.test(part)) el.appendChild(document.createTextNode(' ')); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = part; el.appendChild(s); words.push(s); } });
+  $('lyr').appendChild(el);
+  const o = { el, words, side: p.side, x: p.x, y: p.y, w: p.w, h: p.h, f: p.f, fb: p.fb, end: eff(L0) + durOf(i), kill: null };
+  LY.els.set(i, o); return o;
+}
+function clearStage() { LY.els.forEach(o => o.el.remove()); LY.els.clear(); }
+let stC = -1, stAt = 0;
+function songT() {                                   // the song's own clock (follows pause, seek and speed); smoothed between updates
+  const c = music.currentTime || 0, now = performance.now();
+  if (c !== stC) { stC = c; stAt = now; }
+  if (music.paused || !MUSIC) return c;
+  return c + Math.min(.12, (now - stAt) / 1000 * (music.playbackRate || 1));
+}
+function lyFrame() {
+  requestAnimationFrame(lyFrame);
+  if (!LY.ready) return;
+  const T = songT(), s = LY.set;
+  const vis = LY.ready && scene === 'sVinyl' && vinyl.landed && !!MUSIC;
+  LY.lines.forEach((L0, i) => {
+    if (L0.t === null || !L0.text) return;
+    const st = eff(L0), d = durOf(i), en = st + d;
+    let o = LY.els.get(i);
+    const inWin = vis && T >= st - .35 && T < en + .02;
+    if (!inWin) { if (o) { o.el.remove(); LY.els.delete(i); } return; }
+    if (!o) o = makeEl(i);
+    const fi = clamp(s.fadeIn, .05, Math.max(.05, d * .45)), fo = clamp(s.fadeOut, .05, Math.max(.05, d * .5));
+    const endT = o.kill !== null ? Math.min(en, o.kill) : en;
+    const out = sstep(0, 1, clamp((endT - T) / fo, 0, 1));
+    const sg = o.side === 'R' ? 1 : -1, stag = Math.min(s.stagger, (d * .5) / Math.max(1, o.words.length));
+    o.words.forEach((w, j) => {
+      const a = easeOut(clamp((T - st - j * stag) / fi, 0, 1));
+      w.style.opacity = a.toFixed(3);
+      w.style.transform = a < 1 ? `translateX(${(sg * (1 - a) * 16).toFixed(1)}px)` : '';
+      w.style.filter = a < 1 ? `blur(${((1 - a) * 6).toFixed(2)}px)` : '';
+    });
+    o.el.style.opacity = out.toFixed(3);
+    o.el.style.transform = out < 1 ? `translateY(${(-(1 - out) * 10).toFixed(1)}px)` : '';
+    o.el.style.filter = out < 1 ? `blur(${((1 - out) * 5).toFixed(2)}px)` : '';
+    if (out <= 0) { o.el.style.opacity = '0'; }
+  });
+  // a third overlapping line on the same side: let the oldest one go a little sooner
+  ['R', 'L'].forEach(sd => { const act = [...LY.els.entries()].filter(([j, o]) => o.side === sd && o.kill === null && T >= eff(LY.lines[j])); if (act.length > 1) { act.sort((a, b) => eff(LY.lines[a[0]]) - eff(LY.lines[b[0]])); for (let k = 0; k < act.length - 1; k++) act[k][1].kill = T + .25; } });
+}
+addEventListener('resize', () => { mCache.clear(); clearStage(); });
+
+async function loadLyrics() {
+  try {
+    const r = await fetch('lyrics.lrc', { cache: 'no-cache' });
+    if (!r.ok) return;
+    const p = parseLRC(await r.text()), lines = p.lines.filter(l => l.t !== null && l.text);
+    if (!lines.length) return;
+    LY.lines = lines;
+    let fx = null;
+    try { const r2 = await fetch('lyrics-fx.json', { cache: 'no-cache' }); if (r2.ok) fx = await r2.json(); } catch (e) { fx = null; }
+    if (fx && fx.format === 'ruby-lyrics-fx') {
+      const s = fx.settings || {}, num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
+      Object.assign(LY.set, { fadeIn: num(s.fadeIn, LY.set.fadeIn), fadeOut: num(s.fadeOut, LY.set.fadeOut), overlap: num(s.overlap, LY.set.overlap), stagger: num(s.wordStagger, LY.set.stagger), scale: num(s.fontScale, LY.set.scale), first: s.firstSide === 'L' ? 'L' : 'R', maxHold: num(s.maxHold, LY.set.maxHold) });
+    }
+    LY.lines.forEach((l, i) => { l.d = autoDur(i); });                     // used only for a line the settings file doesn't mention
+    if (fx && Array.isArray(fx.lines)) fx.lines.forEach(x => {
+      const i = LY.lines.findIndex(l => Math.abs(eff(l) - x.start) < .03);  // matched by start time
+      if (i < 0) return;
+      if (typeof x.dur === 'number' && x.dur > 0) LY.lines[i].d = x.dur;
+      if (x.side === 'R' || x.side === 'L') LY.lines[i].side = x.side;
+    });
+    LY.ready = true;
+  } catch (e) { LY.ready = false; }
+}
+requestAnimationFrame(lyFrame);
+loadLyrics();
+
+
 init();
 })();
 </script>
