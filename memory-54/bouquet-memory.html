@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<meta name="robots" content="noindex">
+<title>For My Amal ♡ ⁵⁴</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#F5EDE6;--pink:#E5334A;--rose:#C8102E;--gold:#EBDDD2;--gold2:#F5EDE6;--plum:#42000E;--ruby:#C8102E;--crimson:#920014;--burgundy:#42000E;--safeT:env(safe-area-inset-top,0px);--safeB:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#080808;color:var(--ink);overflow:hidden;-webkit-tap-highlight-color:transparent;font-family:'Amiri',serif;-webkit-user-select:none;user-select:none}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(58% 42% at 50% 36%,rgba(200,16,46,.17),transparent 72%),radial-gradient(90% 55% at 50% 112%,rgba(66,0,14,.55),transparent 70%),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.65))}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.top{position:fixed;z-index:30;top:calc(var(--safeT) + 12px);left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}
+.ib{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(200,16,46,.55);background:rgba(8,8,8,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--gold);font:600 15px 'Cormorant Garamond',Georgia,serif;display:grid;place-items:center;cursor:pointer;padding:0}
+.ib svg{width:20px;height:20px}
+.ib.hide{visibility:hidden}
+.scene{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
+.scene.on{opacity:1;visibility:visible}
+.panel{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 22px calc(var(--safeB) + 30px)}
+.btn{pointer-events:auto;appearance:none;border:0;border-radius:999px;padding:15px 30px;font:700 19px/1.2 'Amiri',serif;color:#F5EDE6;cursor:pointer;background:linear-gradient(180deg,#141012,#080808);border:1px solid #C8102E;box-shadow:0 0 26px rgba(200,16,46,.38),inset 0 0 14px rgba(200,16,46,.14);position:relative;overflow:hidden;transition:transform .2s,opacity .6s,filter .3s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(245,237,230,.16) 48%,transparent 66%);transform:translateX(-120%);animation:shine 3.6s ease-in-out infinite}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{filter:grayscale(.35) brightness(.9);cursor:default}
+.btn.ghost{background:rgba(8,8,8,.6);color:var(--gold2);border:1px solid rgba(200,16,46,.55);box-shadow:none;font-size:16px;padding:11px 22px}
+.btn.ghost::after{display:none}
+@keyframes shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.reveal{opacity:0;transform:translateY(10px);filter:blur(5px);transition:opacity 1.2s ease,transform 1.2s ease,filter 1.2s ease}
+.reveal.in{opacity:1;transform:none;filter:none}
+.en{font-family:'Cormorant Garamond',Georgia,serif}
+.script{font-family:'Great Vibes','Cormorant Garamond',cursive}
+.ltr{direction:ltr;unicode-bidi:isolate}
+/* start */
+#sStart{justify-content:center;pointer-events:auto;cursor:pointer}
+#sStart .name{font:400 clamp(44px,13vw,72px)/1.1 'Great Vibes',cursive;background:linear-gradient(120deg,#F5EDE6,#E5334A 52%,#C8102E);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 10px;filter:drop-shadow(0 0 22px rgba(200,16,46,.45))}
+#sStart .sub{font:400 19px/1.7 'Amiri',serif;color:#EDE1D8;opacity:.92;animation:breathe 2.8s ease-in-out infinite;padding:0 26px;white-space:pre-line}
+#sStart .mark{margin-top:26px;font:600 22px 'Cormorant Garamond',serif;color:var(--gold);letter-spacing:.12em}
+@keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
+#hint{position:fixed;z-index:12;left:0;right:0;bottom:calc(var(--safeB) + 26px);text-align:center;font:400 16px 'Amiri',serif;color:#EDE1D8;opacity:0;transition:opacity 1s;pointer-events:none;padding:0 20px}
+#hint.on{opacity:.85}
+/* letter */
+#sLetter .sheet{pointer-events:auto;width:min(600px,100%);max-height:56vh;max-height:56dvh;overflow-y:auto;overscroll-behavior:contain;padding:24px 22px calc(var(--safeB) + 26px);border-radius:28px 28px 0 0;background:linear-gradient(180deg,rgba(28,4,10,.58),rgba(8,8,8,.92) 40%);border-top:1px solid rgba(200,16,46,.45);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transform:translateY(105%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1);text-align:center;-webkit-user-select:text;user-select:text;scrollbar-width:none}
+#sLetter .sheet::-webkit-scrollbar{display:none}
+#sLetter.on .sheet{transform:none}
+.l-title{font:700 clamp(27px,7.4vw,36px)/1.5 'Aref Ruqaa',serif;background:linear-gradient(120deg,#F5EDE6,#E5334A 52%,#C8102E);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 10px}
+.l-p{font:400 clamp(18px,4.9vw,22px)/1.85 'Amiri',serif;color:#F5EDE6;margin:0}
+.l-hl{font:700 clamp(19px,5.1vw,23px)/1.85 'Amiri',serif;color:#E5334A;margin:0}
+.l-gold{font:700 clamp(19px,5.1vw,23px)/1.85 'Amiri',serif;margin:0;background:linear-gradient(120deg,#F5EDE6,#F2CFC8 50%,#E5334A);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(200,16,46,.35))}
+.l-gap{height:14px}
+.l-gen{font:italic 500 clamp(20px,5.4vw,24px)/1.55 'Cormorant Garamond',Georgia,serif;color:#F5EDE6;margin:2px auto 0;max-width:30ch;text-wrap:balance;overflow-wrap:break-word}
+.l-gen b{font-weight:600;color:#E5334A;text-shadow:0 0 12px rgba(200,16,46,.45)}
+.l-54{font:600 30px/1.2 'Cormorant Garamond',serif;color:var(--gold);margin:20px 0 4px;letter-spacing:.08em;text-shadow:0 0 18px rgba(200,16,46,.6)}
+.l-sig{font:400 clamp(28px,7.5vw,36px)/1.3 'Great Vibes',cursive;color:var(--gold2);margin:0 0 6px}
+#sLetter .acts{margin:22px 0 4px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+html[lang=en] .l-p,html[lang=en] .l-hl,html[lang=en] .l-gold{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(19px,5.2vw,23px);line-height:1.6}
+html[lang=en] .l-title{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(34px,9vw,44px)}
+/* gift */
+.amount{display:flex;align-items:baseline;justify-content:center;gap:12px;direction:ltr}
+#num{font:600 clamp(84px,27vw,124px)/1 'Cormorant Garamond',Georgia,serif;background:linear-gradient(170deg,#FFF6EF,#F5EDE6 40%,#E5334A);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(200,16,46,.45));font-variant-numeric:tabular-nums;min-width:2ch}
+.cur{font:600 22px 'Cormorant Garamond',serif;letter-spacing:.42em;color:var(--gold);margin-inline-start:4px}
+.phrase{font:400 clamp(22px,6.2vw,29px)/1.6 'Aref Ruqaa',serif;color:#E5334A;margin:14px 0 22px;max-width:460px}
+html[lang=en] .phrase{font:italic 500 clamp(22px,6vw,28px)/1.45 'Cormorant Garamond',serif}
+.err{min-height:24px;margin-top:12px;font:400 15px 'Amiri',serif;color:#FF8C98}
+/* wait */
+.waitbox{position:relative;width:132px;height:110px;margin-bottom:8px}
+.beat{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;animation:beat 1.25s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(200,16,46,.65))}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.16)}28%{transform:scale(.98)}42%{transform:scale(1.1)}70%{transform:scale(1)}}
+.bfly{position:absolute;width:46px;height:40px;right:-4px;top:-6px;animation:float 5.2s ease-in-out infinite}
+.bfly .w{transform-origin:50% 50%;animation:flap .32s ease-in-out infinite alternate}
+@keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.18)}}
+@keyframes float{0%{transform:translate(0,0) rotate(-8deg)}25%{transform:translate(-22px,-10px) rotate(6deg)}50%{transform:translate(-90px,4px) rotate(-4deg)}75%{transform:translate(-40px,18px) rotate(8deg)}100%{transform:translate(0,0) rotate(-8deg)}}
+.w1{font:700 clamp(23px,6.4vw,30px)/1.5 'Aref Ruqaa',serif;color:#E5334A;margin:4px 0 6px}
+.w2{font:400 clamp(18px,5vw,21px)/1.7 'Amiri',serif;color:#F5EDE6;margin:0 0 8px}
+.w3{font:400 16px/1.6 'Amiri',serif;color:var(--gold);opacity:.85;animation:breathe 2.6s ease-in-out infinite;margin:0 0 18px}
+html[lang=en] .w1{font:italic 600 clamp(24px,6.4vw,30px)/1.35 'Cormorant Garamond',serif}
+html[lang=en] .w2,html[lang=en] .w3{font-family:'Cormorant Garamond',serif;font-size:19px}
+/* final */
+.f1{font:700 clamp(25px,7vw,34px)/1.5 'Aref Ruqaa',serif;background:linear-gradient(120deg,#F5EDE6,#E5334A 52%,#C8102E);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 8px}
+.f2{font:400 clamp(18px,5vw,22px)/1.8 'Amiri',serif;color:#F5EDE6;margin:0;max-width:480px}
+.f3{font:700 clamp(19px,5.2vw,23px)/1.8 'Amiri',serif;color:#E5334A;margin:6px 0 0}
+.f4{font:400 clamp(30px,8vw,40px)/1.3 'Great Vibes',cursive;color:var(--gold2);margin:12px 0 0}
+.f5{font:600 26px 'Cormorant Garamond',serif;color:var(--gold);letter-spacing:.1em;margin:4px 0 16px;text-shadow:0 0 16px rgba(200,16,46,.6)}
+html[lang=en] .f1{font:italic 600 clamp(25px,7vw,32px)/1.35 'Cormorant Garamond',serif}
+html[lang=en] .f2,html[lang=en] .f3{font-family:'Cormorant Garamond',serif;font-size:clamp(19px,5.2vw,22px)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.row + .row{margin-top:10px}
+.arm.instant{transition:none}
+.vplay{position:absolute;right:calc(var(--P)*.045);bottom:calc(var(--P)*.045);width:calc(var(--P)*.12);height:calc(var(--P)*.12);border-radius:50%;padding:0;border:1px solid #C8102E;background:linear-gradient(180deg,#141012,#080808);color:#F5EDE6;box-shadow:0 0 16px rgba(200,16,46,.4);display:grid;place-items:center;cursor:pointer;pointer-events:auto;opacity:0;transform:scale(.85);transition:opacity .6s,transform .6s}
+.vplay.in{opacity:1;transform:none}
+.vplay svg{width:42%;height:42%}
+.vplay:active{transform:scale(.94)}
+#sReplay .panel{padding-bottom:calc(var(--safeB) + 30px)}
+#sEmpty{justify-content:center}
+#sEmpty p{font:400 21px/1.7 'Amiri',serif;color:#EDE1D8;padding:0 24px}
+#demo{position:fixed;z-index:31;left:50%;transform:translateX(-50%);top:calc(var(--safeT) + 24px);font:500 12px system-ui,sans-serif;color:rgba(245,237,230,.5);letter-spacing:.05em;display:none;pointer-events:none}
+#loader{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#080808;transition:opacity .8s}
+#loader.off{opacity:0;pointer-events:none}
+#loader span{font:600 22px 'Cormorant Garamond',serif;color:var(--gold);letter-spacing:.14em;animation:breathe 1.6s ease-in-out infinite}
+/* record player (Seoul City) */
+#sVinyl .panel{padding-bottom:calc(var(--safeB) + 30px)}
+.deck{--P:min(84vw,44vh,420px);position:relative;width:var(--P);height:var(--P);margin:0 auto 6px;transform:translateY(16px) scale(.96)}
+.deck.in{transform:none}
+.deck .glow{position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(closest-side,rgba(200,16,46,.42),rgba(146,0,20,.22) 45%,rgba(66,0,14,0) 75%);animation:pulseGlow 5s ease-in-out infinite;pointer-events:none}
+@keyframes pulseGlow{0%,100%{opacity:.75;transform:scale(.98)}50%{opacity:1;transform:scale(1.03)}}
+.plinth{position:absolute;inset:0;border-radius:calc(var(--P)*.07);background:linear-gradient(145deg,#1a1416,#0b0909 45%,#050505);border:1px solid rgba(200,16,46,.45);box-shadow:0 0 34px rgba(200,16,46,.28),0 24px 50px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06)}
+.platter{position:absolute;left:calc(var(--P)*.04);top:calc(var(--P)*.10);width:calc(var(--P)*.80);height:calc(var(--P)*.80);border-radius:50%;background:#050505;box-shadow:0 10px 26px rgba(0,0,0,.8),0 0 0 calc(var(--P)*.008) #1c1517}
+.record{position:absolute;inset:0;border-radius:50%;will-change:transform;
+  background:radial-gradient(circle,transparent 0 31%,rgba(0,0,0,.55) 31.5% 33%,transparent 33.5% 56%,rgba(0,0,0,.45) 56.5% 57.5%,transparent 58% 76%,rgba(0,0,0,.45) 76.5% 77.5%,transparent 78% 97%,#000 97.5%),
+  repeating-radial-gradient(circle,#0c0c0c 0 .6px,#171717 .8px 1.5px,#0e0e0e 1.7px 2.4px),#0d0d0d}
+.label{position:absolute;left:32.5%;top:32.5%;width:35%;height:35%;border-radius:50%;background:#080808 url('jennie-ruby.jpg') 50% 20%/cover no-repeat;box-shadow:0 0 0 calc(var(--P)*.006) #920014,inset 0 0 calc(var(--P)*.03) rgba(0,0,0,.55)}
+.sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:conic-gradient(from 300deg,transparent 0 6%,rgba(255,255,255,.12) 10%,transparent 15% 46%,rgba(255,235,230,.09) 52%,transparent 58% 78%,rgba(200,16,46,.14) 84%,transparent 90%);
+  -webkit-mask:radial-gradient(circle,transparent 0 34%,#000 35% 97%,transparent 98%);mask:radial-gradient(circle,transparent 0 34%,#000 35% 97%,transparent 98%);animation:sheen 7s ease-in-out infinite alternate}
+@keyframes sheen{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.spindle{position:absolute;left:50%;top:50%;width:calc(var(--P)*.026);height:calc(var(--P)*.026);margin:calc(var(--P)*-.013) 0 0 calc(var(--P)*-.013);border-radius:50%;background:radial-gradient(circle at 35% 35%,#f5ede6,#8a8486 60%,#3a3536)}
+.vtext{position:absolute;left:calc(var(--P)*.12);top:calc(var(--P)*.62);display:flex;flex-direction:column;align-items:flex-start;gap:0;pointer-events:none;text-shadow:0 1px 8px #000,0 0 2px #000}
+.vtext i{font:italic 500 calc(var(--P)*.036)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.32em;color:rgba(245,237,230,.72);margin-bottom:calc(var(--P)*.012)}
+.vtext b{font:700 calc(var(--P)*.066)/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em;color:#F5EDE6}
+.vtext span{font:600 calc(var(--P)*.056)/1.25 'Cormorant Garamond',Georgia,serif;color:#E5334A;letter-spacing:.06em;text-shadow:0 0 12px rgba(200,16,46,.7),0 1px 6px #000}
+.pivot{position:absolute;left:calc(var(--P)*.88);top:calc(var(--P)*.14);width:calc(var(--P)*.13);height:calc(var(--P)*.13);margin:calc(var(--P)*-.065) 0 0 calc(var(--P)*-.065);border-radius:50%;background:radial-gradient(circle at 38% 35%,#3c3638,#151112 60%,#060505);box-shadow:0 4px 10px rgba(0,0,0,.7),0 0 0 1px rgba(200,16,46,.35)}
+.arm{position:absolute;left:calc(var(--P)*.88);top:calc(var(--P)*.14);width:0;height:calc(var(--P)*.30);transform-origin:0 0;transform:rotate(-8deg);transition:transform 1.7s cubic-bezier(.45,.05,.2,1)}
+.arm.play{transform:rotate(19deg)}
+.arm .bar{position:absolute;left:calc(var(--P)*-.009);top:calc(var(--P)*-.05);width:calc(var(--P)*.018);height:calc(var(--P)*.30);border-radius:99px;background:linear-gradient(90deg,#6d6768,#e9e1dc 45%,#7a7374);box-shadow:2px 3px 6px rgba(0,0,0,.6)}
+.arm .head{position:absolute;left:calc(var(--P)*-.03);bottom:calc(var(--P)*-.03);width:calc(var(--P)*.06);height:calc(var(--P)*.085);border-radius:calc(var(--P)*.012);background:linear-gradient(180deg,#1b1718,#070606);border-top:2px solid #C8102E;box-shadow:0 4px 8px rgba(0,0,0,.7)}
+.arm .cw{position:absolute;left:calc(var(--P)*-.028);top:calc(var(--P)*-.11);width:calc(var(--P)*.056);height:calc(var(--P)*.06);border-radius:calc(var(--P)*.012);background:linear-gradient(90deg,#2a2526,#575051 50%,#2a2526)}
+.vcap{font:700 clamp(22px,6.2vw,29px)/1.5 'Aref Ruqaa',serif;color:#E5334A;margin:14px 0 16px;text-shadow:0 0 16px rgba(200,16,46,.45)}
+html[lang=en] .vcap{font:italic 600 clamp(23px,6.2vw,29px)/1.4 'Cormorant Garamond',serif}
+/* wide screens: panels on the side, bouquet on the other side */
+@media (min-aspect-ratio:21/20){
+  .scene:not(#sStart):not(#sEmpty){justify-content:center;align-items:flex-start}
+  .panel{width:min(48vw,580px);padding:24px 34px}
+  #sLetter .sheet{width:min(48vw,580px);max-height:86vh;border-radius:28px;margin:0 28px;border:1px solid rgba(200,16,46,.4);transform:translateY(30px);opacity:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1.2s}
+  #sLetter.on .sheet{opacity:1}
+  #hint{bottom:28px}
+}
+@media (prefers-reduced-motion:reduce){.reveal{transition-duration:.4s}.btn::after,.bfly,.bfly .w,.deck .glow,.sheen{animation:none}.arm{transition-duration:.5s}}
+.nogl #gl{display:none}
+/* keepsake: the prayer (ivory to ruby) and a text area that scrolls when needed, so the bouquet and the three buttons stay in view */
+.fdua{font:700 clamp(18px,5vw,22px)/1.8 'Amiri',serif;margin:6px 0 0;max-width:480px}
+.fdua .g{background:linear-gradient(120deg,#F5EDE6 0%,#F1C9CF 45%,#E5334A 80%,#C8102E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:slice;box-decoration-break:slice}
+.fdua .emo{color:#F5EDE6;-webkit-text-fill-color:currentColor;white-space:nowrap}
+html[lang=en] .fdua{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:clamp(19px,5.2vw,22px)}
+#sFinal .fscroll{width:100%;display:flex;flex-direction:column;align-items:center;max-height:calc(70vh - 150px);max-height:calc(70dvh - 150px);overflow-y:auto;overscroll-behavior:contain;pointer-events:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#sFinal .fscroll::-webkit-scrollbar{display:none}
+#sFinal .fscroll.more{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+@media (min-aspect-ratio:1/1) and (min-width:820px){#sFinal .fscroll{max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px)}}
+/* keepsake last page: a little tighter on phones so every line fits beside the bouquet */
+@media (max-height:900px) and (orientation:portrait){
+  #sFinal .panel{padding-bottom:calc(var(--safeB) + 18px)}
+  #sFinal .fdua{font-size:clamp(15.5px,4.3vw,18.5px);line-height:1.6;margin-top:4px}
+  html[lang=en] #sFinal .fdua{font-size:clamp(16px,4.4vw,18.5px);line-height:1.4}
+  #sFinal .f1{font-size:clamp(20px,5.6vw,25px);line-height:1.3;margin-bottom:4px}
+  html[lang=en] #sFinal .f1{font-size:clamp(20px,5.6vw,25px);line-height:1.25}
+  #sFinal .f2{font-size:clamp(15px,4.1vw,17.5px);line-height:1.55}
+  html[lang=en] #sFinal .f2{font-size:clamp(15.5px,4.3vw,18px);line-height:1.4}
+  #sFinal .f3{font-size:clamp(15.5px,4.3vw,18.5px);line-height:1.55;margin-top:4px}
+  html[lang=en] #sFinal .f3{font-size:clamp(16px,4.4vw,18.5px);line-height:1.4}
+  #sFinal .f4{font-size:clamp(24px,6.6vw,30px);margin-top:4px}
+  #sFinal .f5{font-size:21px;margin:0 0 8px}
+  #sFinal .row{gap:8px}
+  #sFinal .row + .row{margin-top:8px}
+  #sFinal .btn.ghost{font-size:14.5px;padding:9px 16px}
+}
+/* our song's words beside the bouquet (vinyl scene) */
+#lyr{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+.lyr{position:absolute;margin:0;font:italic 600 18px/1.3 'Cormorant Garamond','Amiri',Georgia,serif;color:#F5EDE6;text-align:center;text-wrap:balance;overflow-wrap:break-word;letter-spacing:.015em;
+  text-shadow:0 0 16px rgba(200,16,46,.55),0 0 2px rgba(0,0,0,.95),0 2px 12px rgba(0,0,0,.9);will-change:opacity,transform,filter}
+.lyr.ar{font-family:'Amiri',serif;font-style:normal;font-weight:700;line-height:1.55;letter-spacing:0}
+.lyr .w{display:inline-block;will-change:opacity,transform}
+.lyr.fb{padding:4px 12px;border-radius:14px;background:radial-gradient(closest-side,rgba(8,8,8,.62),rgba(8,8,8,0))}
+#lyMeasure{position:fixed;left:-9999px;top:0;visibility:hidden;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="fx"></canvas>
+<div id="loader"><span>⁵⁴ ♡</span></div>
+<div class="top">
+  <button class="ib" id="bLang" aria-label="Language">EN</button>
+</div>
+
+<section class="scene" id="sStart" role="button" aria-label="Start">
+  <p class="name ltr">For My Amal ♡</p>
+  <p class="sub" data-t="startSub"></p>
+  <p class="mark ltr">⁵⁴ ♡</p>
+</section>
+
+<p id="hint" data-t="hint"></p>
+
+<section class="scene" id="sLetter">
+  <div class="sheet" id="sheet">
+    <div id="lines"></div>
+    <div class="acts" id="letterActs"></div>
+  </div>
+</section>
+
+<section class="scene" id="sVinyl">
+  <div class="panel">
+    <div class="deck reveal" id="deck">
+      <div class="glow"></div>
+      <div class="plinth">
+        <div class="platter"><div class="record" id="record"><div class="label"></div></div><div class="sheen"></div><div class="spindle"></div></div>
+        <div class="vtext ltr"><i>JENNIE</i><b>SEOUL CITY</b><span>54 ♡</span></div>
+        <div class="pivot"></div>
+        <div class="arm" id="arm" aria-hidden="true"><div class="cw"></div><div class="bar"></div><div class="head"></div></div>
+        <button class="vplay" id="bPlay" aria-label="Play / pause"><svg viewBox="0 0 24 24" fill="currentColor"><path id="icPlay" d="M8 5.5v13l11-6.5z"/><g id="icPause" style="display:none"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></g></svg></button>
+      </div>
+    </div>
+    <p class="vcap reveal" id="vcap" data-t="ourSong"></p>
+    <button class="btn reveal" id="bToGift" data-t="open"></button>
+    <div class="row reveal" id="vBackRow"><button class="btn ghost" id="bVinylBack" data-t="back"></button><button class="btn ghost" id="bRestart" data-t="fromStart"></button></div>
+  </div>
+</section>
+
+<section class="scene" id="sFinal">
+  <div class="panel">
+    <div class="fscroll" id="fscroll">
+    <p class="f1 reveal" data-t="f1"></p>
+    <p class="f2 reveal" data-t="f2"></p>
+    <p class="fdua reveal"><span class="g" data-t="f2c"></span><span class="emo" data-t="f2cE"></span></p>
+    <p class="f3 reveal" data-t="f3"></p>
+    <p class="f4 reveal ltr">With love, Osama.</p>
+    <p class="f5 reveal ltr">54 ♡</p>
+    </div>
+    <div class="row reveal"><button class="btn ghost" data-act="letter" data-t="readLetter"></button><button class="btn ghost" data-act="song" data-t="listen"></button></div>
+    <div class="row reveal"><button class="btn ghost" data-act="replay" data-t="replay"></button></div>
+  </div>
+</section>
+
+<section class="scene" id="sReplay"><div class="panel"><button class="btn ghost reveal" id="bReplayBack" data-t="back"></button></div></section>
+
+<section class="scene" id="sEmpty"><p data-t="empty"></p></section>
+
+<audio id="music" loop preload="auto" playsinline></audio>
+<div id="lyr" aria-hidden="true"></div>
+<div id="lyMeasure" class="lyr" aria-hidden="true"></div>
+
+<script>
+// our song: Seoul City — JENNIE, Osama's own trimmed copy, uploaded next to this page (it plays from its very first second)
+const MUSIC = 'seoul-city54.mp3';
+</script>
+<script>
+'use strict';
+(() => {
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+const LIVE = false;   // keepsake: no database, no notifications, no gift link
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SPEED = Math.max(1, Math.min(8, Number(q.get('speed')) || 1));   // test helper only
+const wait = ms => new Promise(r => setTimeout(r, ms / SPEED));
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const mix = (a, b, t) => a + (b - a) * t;
+
+// ------------------------------------------------------------------ words
+const T = {
+  ar: {
+    startSub: 'ذكرى صغيرة تحمل لك حبًا كبيرًا\nالمسي الشاشة ♡',
+    hint: 'حرّكي الباقة بإصبعك، وقرّبي بإصبعين ♡',
+    letter: [
+      ['title', 'إلى أمولتي الجميلة ♡'],
+      ['p', 'لأنك تستاهلين من الدنيا كل ما هو جميل'],
+      ['p', 'ولأن سعادتك من الأشياء اللي تسعدني من أعماق قلبي'],
+      ['gap'],
+      ['p', 'سويت لك هالباقة وهالمشغل مع أغنيتنا بكل حب عشان تبقى لك ذكرى جميلة ترجعين لها مهما مر الوقت ♡'],
+      ['gap'],
+      ['hl', 'وكل ما رجعتي لها تذكري إن فيه قلب يحبك لذاتك ولروحك ولكل تفاصيلك الجميلة وفي كل حالاتك'],
+      ['gap'],
+      ['gold', 'الله يسعد قلبك ويحقق لك كل اللي تتمنينه ويكتب لي عمر أدلعك فيه وأجبر خاطرك بالحلال يارب ♡'],
+      ['gap'],
+      ['hl', 'شلون ما أحبك وانتي سبب ابتسامتي كل يوم 🥹❣️'],
+      ['gap'],
+      ['gen', 'Your General is yours alone to command, my Boss, and he loves every version of you\u00a0♡'],
+      ['n54', '54 ♡'],
+      ['sig', 'For My Amal, With All My Love.'],
+    ],
+    open: 'إلى ذكرانا الجميلة ♡',
+    vinyl: 'لحظة يا أمولتي باقي أغنيتنا ♡', ourSong: 'أغنيتنا يا أمولتي ♡',
+    phrase: 'تستاهلين الدنيا وما فيها يا مدللة قلب أوسيك ♡',
+    f1: 'هالباقة لك اليوم وبكرة وطول العمر ♡',
+    f2: 'باقة ما تذبل وأغنية تجمعنا وذكرى سويتها لك بكل حب وكل ما رجعتي هنا تذكري إني أحبك وإنك نعمة أحمد ربي على وجودها بحياتي كل يوم',
+    f2c: 'ويارب يجمعني فيك بالحلال ويكتب لنا عمر طويل نتهنى فيه ببعض ويجي اليوم اللي نرجع فيه لهالذكرى وحنا جنب بعض ونبتسم على أيام الشوق والمسافات اللي عدت يارببببب',
+    f2cE: ' 🥹❣️',
+    f3: 'أحبك اليوم وبكرة وكل يوم من عمري',
+    readLetter: 'اقرئي الرسالة ♡', back: 'رجوع ♡', replay: 'شاهدي الباقة من جديد ♡', listen: 'اسمعي أغنيتنا ♡', fromStart: 'من البداية ↺',
+    empty: 'هذي الهدية غير متاحة ♡', lang: 'EN', loadErr: 'ما قدرت أفتح الهدية، تأكدي من الإنترنت وحدّثي الصفحة ♡',
+  },
+  en: {
+    startSub: 'A little memory that carries a big love for you\nTouch the screen ♡',
+    hint: 'Drag to turn the bouquet · pinch to come closer ♡',
+    letter: [
+      ['title', 'To my beautiful Amoulti ♡'],
+      ['p', 'Because you deserve everything beautiful this world has to give,'],
+      ['p', 'and because your happiness is one of the things that make me happy from the depths of my heart,'],
+      ['gap'],
+      ['p', 'I made you this bouquet and this record player with our song, with all my love, so you always have a beautiful memory to come back to, no matter how much time passes ♡'],
+      ['gap'],
+      ['hl', 'And every time you come back to it, remember there is a heart that loves you for who you are, for your soul, for every beautiful detail of you, and in every state you are in'],
+      ['gap'],
+      ['gold', 'May Allah fill your heart with happiness, grant you everything you wish for, and write for me a lifetime of spoiling you and caring for your heart in halal ♡'],
+      ['gap'],
+      ['hl', 'How could I not love you, when you are the reason I smile every day 🥹❣️'],
+      ['gap'],
+      ['gen', 'Your General is yours alone to command, my Boss, and he loves every version of you\u00a0♡'],
+      ['n54', '54 ♡'],
+      ['sig', 'For My Amal, With All My Love.'],
+    ],
+    open: 'To our beautiful memory ♡',
+    vinyl: 'Wait, Amoulti — our song is still left ♡', ourSong: 'Our song, Amoulti ♡',
+    phrase: 'You deserve the whole world, darling of Ossy’s heart ♡',
+    f1: 'This bouquet is yours today, tomorrow and for a lifetime ♡',
+    f2: 'A bouquet that never wilts, a song that brings us together, and a memory I made for you with all my love. And every time you come back here, remember that I love you, and that you are a blessing I thank God for in my life every single day',
+    f2c: 'And may God bring us together in halal, write us a long life to enjoy each other, and bring the day we come back to this memory side by side, smiling at the days of longing and the distances we have crossed. Pleeease, God',
+    f2cE: ' 🥹❣️',
+    f3: 'I love you today, tomorrow and every day of my life',
+    readLetter: 'Read my letter ♡', back: 'Back ♡', replay: 'Watch the bouquet again ♡', listen: 'Listen to our song ♡', fromStart: 'From the start ↺',
+    empty: 'This gift isn’t available ♡', lang: 'ع', loadErr: 'I couldn’t open the gift — check the internet and refresh ♡',
+  },
+};
+let LANG = 'ar';
+try { const s = localStorage.getItem('gift54-lang'); if (s === 'en' || s === 'ar') LANG = s; } catch (e) {}
+const L = () => T[LANG];
+
+// ------------------------------------------------------------------ keepsake state
+const gift = null;        // the letter is the approved built-in one (Amal's gift has no custom message)
+let status = 'pending';   // always the full story: bouquet → letter → our song → the last page
+
+// ------------------------------------------------------------------ scenes & text
+const scenes = ['sStart', 'sLetter', 'sVinyl', 'sFinal', 'sReplay', 'sEmpty'];
+let scene = '';
+function show(id) { scene = id; scenes.forEach(s => $(s).classList.toggle('on', s === id)); setView(); setTimeout(setView, 400); }
+function applyLang() {
+  document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(el => { const v = L()[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
+  $('bLang').textContent = L().lang;
+  renderLetter(true); setView();
+}
+$('bLang').onclick = () => { LANG = LANG === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('gift54-lang', LANG); } catch (e) {} applyLang(); };
+
+// ------------------------------------------------------------------ letter
+let letterShown = 0, letterMode = 'gift', letterTimer = 0;
+function renderLetter(keep) {
+  const box = $('lines'); box.innerHTML = '';
+  const msg = gift && (LANG === 'ar' ? gift.message_ar : gift.message_en);
+  const lines = msg ? [['title', LANG === 'ar' ? 'إلى أمولتي الجميلة ♡' : 'To my beautiful Amoulti ♡'], ...msg.split(/\n+/).map(s => ['p', s.trim()]).filter(x => x[1]), ['n54', '54 ♡'], ['sig', 'For My Amal, With All My Love.']] : L().letter;
+  let idx = 0;
+  lines.forEach(([k, s]) => {
+    const el = document.createElement(k === 'gap' ? 'div' : 'p');
+    el.className = 'l-' + k + (k === 'gap' ? '' : ' reveal');
+    if (k === 'n54' || k === 'sig' || k === 'gen') el.classList.add('ltr');
+    if (k === 'gen' && s) s.split(/\b(General|Boss)\b/).forEach(part => { if (part === 'General' || part === 'Boss') { const b = document.createElement('b'); b.textContent = part; el.appendChild(b); } else if (part) el.appendChild(document.createTextNode(part)); });
+    else if (s) el.textContent = s;
+    if (k !== 'gap') { el.dataset.i = idx++; if (keep && idx <= letterShown) el.classList.add('in'); }
+    box.appendChild(el);
+  });
+  renderLetterActs();
+}
+function renderLetterActs() {
+  const acts = $('letterActs'); acts.innerHTML = '';
+  const total = $('lines').querySelectorAll('.reveal').length;
+  if (letterShown < total) return;
+  const b = document.createElement('button');
+  if (letterMode === 'gift') { b.className = 'btn reveal'; b.id = 'bVinyl'; b.textContent = L().vinyl; b.onclick = () => openVinyl('gift'); }
+  else { b.className = 'btn ghost reveal'; b.textContent = L().back; b.onclick = closeLetter; }
+  acts.appendChild(b); requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add('in')));
+}
+// follow the newest line: scroll just enough to show it (never to the end of the letter, whose lines are still invisible),
+// and pause following while she is scrolling the letter herself
+let sheetTouchedAt = -1e9;
+['touchstart', 'touchmove', 'wheel', 'pointerdown'].forEach(ev => $('sheet').addEventListener(ev, () => { sheetTouchedAt = performance.now(); }, { passive: true }));
+function followLine(el) {
+  const sheet = $('sheet');
+  if (!el || performance.now() - sheetTouchedAt < 2500) return;
+  const sr = sheet.getBoundingClientRect(), er = el.getBoundingClientRect();
+  const over = er.bottom + 28 - sr.bottom;
+  if (over > 0) sheet.scrollTo({ top: Math.min(sheet.scrollTop + over, sheet.scrollHeight - sheet.clientHeight), behavior: 'smooth' });
+}
+async function playLetter(mode) {
+  letterMode = mode; letterShown = 0; renderLetter(false); show('sLetter');
+  const sheet = $('sheet'); sheet.scrollTop = 0;
+  const token = ++letterTimer;
+  await wait(mode === 'gift' ? 1200 : 500);
+  const els = [...$('lines').querySelectorAll('.reveal')];
+  for (let i = 0; i < els.length; i++) {
+    if (token !== letterTimer) return;
+    const cur = [...$('lines').querySelectorAll('.reveal')][i]; if (!cur) break;
+    cur.classList.add('in'); letterShown = i + 1;
+    followLine(cur);
+    const len = (cur.textContent || '').length;
+    await wait(mode === 'gift' ? (REDUCED ? 350 : 700 + Math.min(2200, len * 28)) : 140);
+  }
+  if (token !== letterTimer) return;
+  renderLetterActs();
+  await wait(60); followLine($('letterActs').querySelector('button'));
+}
+let returnTo = 'sFinal';
+function closeLetter() { letterTimer++; show(returnTo); }
+document.querySelectorAll('[data-act=letter]').forEach(b => b.onclick = () => { returnTo = scene; playLetter('read'); });
+document.querySelectorAll('[data-act=replay]').forEach(b => b.onclick = () => { returnTo = scene; show('sReplay'); revealIn('sReplay', 0); reassemble(); });
+document.querySelectorAll('[data-act=song]').forEach(b => b.onclick = () => { returnTo = scene; openVinyl('back'); });
+$('bReplayBack').onclick = () => show(returnTo);
+
+
+// ------------------------------------------------------------------ the record player
+const vinyl = { on: false, landed: false, angle: 0, vel: 0, mode: 'gift', run: 0 };
+// mode 'gift': after the letter (then «إلى ذكرانا الجميلة»). mode 'back': opened from the last page (then «رجوع»).
+async function openVinyl(mode) {
+  mode = mode === 'back' ? 'back' : 'gift';
+  const alreadyOn = playingNow();
+  userMuted = false;                                         // choosing the song means she wants to hear it
+  if (!alreadyOn) { primeSong(); sfxReady(); }               // inside the tap itself
+  letterTimer++;
+  vinyl.on = true; vinyl.mode = mode;
+  ['deck', 'vcap', 'bToGift', 'vBackRow', 'bPlay'].forEach(id => $(id).classList.remove('in'));
+  $('bToGift').style.display = mode === 'gift' ? '' : 'none';
+  $('vBackRow').style.display = mode === 'back' ? '' : 'none';
+  show('sVinyl');
+  if (alreadyOn) {                                           // the song is already playing: needle already on the record, nothing restarts
+    const arm = $('arm'); arm.classList.add('instant', 'play'); void arm.offsetWidth; arm.classList.remove('instant');
+    vinyl.landed = true; setPlayIcon();
+    await wait(120); $('deck').classList.add('in'); $('bPlay').classList.add('in');
+    await wait(700); $('vcap').classList.add('in');
+    await wait(500); (mode === 'gift' ? $('bToGift') : $('vBackRow')).classList.add('in');
+    return;
+  }
+  await dropNeedle(true);
+}
+// the full moment: needle travels → touches down → a breath of crackle → the song from its first second
+async function dropNeedle(first) {
+  const run = ++vinyl.run;
+  vinyl.landed = false;
+  const arm = $('arm'); arm.classList.add('instant'); arm.classList.remove('play'); void arm.offsetWidth; arm.classList.remove('instant');
+  await wait(120); if (run !== vinyl.run) return; $('deck').classList.add('in');
+  await wait(1000); if (run !== vinyl.run) return;
+  arm.classList.add('play'); sfxArm(1.7);                  // the arm moves (soft mechanical glide)
+  await wait(1700); if (run !== vinyl.run) return;
+  sfxTouch(); sfxCrackle(1.1);                               // touchdown + a very short crackle
+  vinyl.landed = true;
+  await wait(220); if (run !== vinyl.run) return;
+  await playSong(true);
+  $('bPlay').classList.add('in'); setPlayIcon();
+  const r = $('deck').getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top + r.height / 2, .55);
+  rain = true; setTimeout(() => { if (scene === 'sVinyl' && !['sFinal'].includes(returnTo)) rain = false; }, 7000 / SPEED);
+  await wait(700); if (run !== vinyl.run) return; $('vcap').classList.add('in');
+  await wait(1500); if (run !== vinyl.run) return; (vinyl.mode === 'gift' ? $('bToGift') : $('vBackRow')).classList.add('in');
+}
+$('bToGift').onclick = () => { rain = false; vinyl.on = false; vinyl.run++; showFinal(true); };   // keepsake: straight to the last page
+$('bVinylBack').onclick = () => { vinyl.on = false; vinyl.run++; rain = returnTo === 'sFinal'; show(returnTo); };
+$('bRestart').onclick = () => {                              // play it again from the beginning, with the needle
+  userMuted = false;
+  primeSong(); sfxReady();
+  fade(0, 350, () => { music.pause(); try { music.currentTime = 0; } catch (e) {} });
+  $('vcap').classList.remove('in');
+  setTimeout(() => dropNeedle(false), 380);
+};
+// the record turns clockwise while the song plays (in the preview it turns even without the song file),
+// speeds up gently, and slows to a stop when the song is paused
+function vinylFrame(dt) {
+  if (scene !== 'sVinyl') return;
+  const spinning = vinyl.landed && !userMuted && (playingNow() || !LIVE);
+  const target = spinning ? 360 / 1.8 : 0;
+  vinyl.vel += (target - vinyl.vel) * Math.min(1, dt * (spinning ? 1.4 : 2.2));
+  if (!spinning && vinyl.vel < 1.5) vinyl.vel = 0;
+  vinyl.angle = (vinyl.angle + vinyl.vel * dt) % 360;
+  $('record').style.transform = `rotate(${vinyl.angle.toFixed(2)}deg)`;
+}
+// ---- soft record-player sounds, made in code (no extra files). Separate from the song, very quiet, silent when she muted.
+let sfxCtx = null;
+function sfxReady() {
+  if (userMuted) return null;
+  try { sfxCtx = sfxCtx || new (window.AudioContext || window.webkitAudioContext)(); if (sfxCtx.state === 'suspended') sfxCtx.resume(); } catch (e) { sfxCtx = null; }
+  return sfxCtx;
+}
+function noise(ctx, dur, fill) { const n = Math.max(1, Math.round(ctx.sampleRate * dur)), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = fill ? fill(i, n) : Math.random() * 2 - 1; const src = ctx.createBufferSource(); src.buffer = b; return src; }
+function sfxArm(dur) {
+  const ctx = sfxReady(); if (!ctx || userMuted) return; const t = ctx.currentTime;
+  const lift = noise(ctx, .05), lf = ctx.createBiquadFilter(), lg = ctx.createGain();
+  lf.type = 'bandpass'; lf.frequency.value = 2600; lf.Q.value = 3; lg.gain.setValueAtTime(.05, t); lg.gain.exponentialRampToValueAtTime(.0001, t + .05);
+  lift.connect(lf).connect(lg).connect(ctx.destination); lift.start(t);
+  const glide = noise(ctx, dur), gf = ctx.createBiquadFilter(), gg = ctx.createGain();
+  gf.type = 'bandpass'; gf.frequency.setValueAtTime(700, t); gf.frequency.linearRampToValueAtTime(1000, t + dur); gf.Q.value = 7;
+  gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(.022, t + .25); gg.gain.setValueAtTime(.018, t + dur - .3); gg.gain.linearRampToValueAtTime(0, t + dur);
+  glide.connect(gf).connect(gg).connect(ctx.destination); glide.start(t);
+  const hum = ctx.createOscillator(), hg = ctx.createGain(); hum.type = 'sine'; hum.frequency.value = 118;
+  hg.gain.setValueAtTime(0, t); hg.gain.linearRampToValueAtTime(.006, t + .3); hg.gain.linearRampToValueAtTime(0, t + dur);
+  hum.connect(hg).connect(ctx.destination); hum.start(t); hum.stop(t + dur + .05);
+}
+function sfxTouch() {
+  const ctx = sfxReady(); if (!ctx || userMuted) return; const t = ctx.currentTime;
+  const tap = noise(ctx, .08), tf = ctx.createBiquadFilter(), tg = ctx.createGain();
+  tf.type = 'lowpass'; tf.frequency.value = 900; tg.gain.setValueAtTime(.08, t); tg.gain.exponentialRampToValueAtTime(.0001, t + .08);
+  tap.connect(tf).connect(tg).connect(ctx.destination); tap.start(t);
+  const th = ctx.createOscillator(), thg = ctx.createGain(); th.type = 'sine'; th.frequency.setValueAtTime(90, t); th.frequency.exponentialRampToValueAtTime(48, t + .16);
+  thg.gain.setValueAtTime(.05, t); thg.gain.exponentialRampToValueAtTime(.0001, t + .18); th.connect(thg).connect(ctx.destination); th.start(t); th.stop(t + .2);
+}
+function sfxCrackle(dur) {
+  const ctx = sfxReady(); if (!ctx || userMuted) return; const t = ctx.currentTime;
+  const src = noise(ctx, dur, (i, n) => (Math.random() < .0009 ? (Math.random() * 2 - 1) * .9 : 0) + (Math.random() * 2 - 1) * .012);
+  const hp = ctx.createBiquadFilter(), g = ctx.createGain(); hp.type = 'highpass'; hp.frequency.value = 900;
+  g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.09, t + .08); g.gain.setValueAtTime(.09, t + dur * .45); g.gain.linearRampToValueAtTime(0, t + dur);
+  src.connect(hp).connect(g).connect(ctx.destination); src.start(t);
+}
+
+// ------------------------------------------------------------------ the last page
+function revealIn(sc, gap) { const els = [...$(sc).querySelectorAll('.reveal')]; els.forEach(e => e.classList.remove('in')); els.forEach((e, i) => setTimeout(() => e.classList.add('in'), (300 + i * gap) / SPEED)); }
+function finalMore() { const f = $('fscroll'); if (f) f.classList.toggle('more', f.scrollTop + f.clientHeight < f.scrollHeight - 4); }
+$('fscroll').addEventListener('scroll', finalMore, { passive: true });
+addEventListener('resize', finalMore);
+setInterval(() => { if (scene === 'sFinal') finalMore(); }, 400);
+function showFinal(celebrate) {
+  $('fscroll').scrollTop = 0;
+  show('sFinal'); revealIn('sFinal', 800);
+  rain = true;
+  if (celebrate) { reassemble(); burst(innerWidth / 2, innerHeight * .55, 1.2); chime(); }
+}
+// ------------------------------------------------------------------ sound: our song, started and controlled only from the record player
+// One <audio> element for the whole visit. Nothing plays on arrival, on the first touch, during the bouquet or the letter:
+// the song starts only from «لحظة يا أمولتي باقي أغنيتنا», «اسمعي أغنيتنا» or «من البداية», inside that tap.
+const music = $('music');
+const VOL = 0.6;
+let userMuted = false, fadeRaf = 0, audioCtx = null;          // userMuted = she paused it on the player
+const playingNow = () => !music.paused && !music.muted;
+function setPlayIcon() { const on = playingNow() && !userMuted; $('icPlay').style.display = on ? 'none' : ''; $('icPause').style.display = on ? '' : 'none'; }
+music.addEventListener('playing', setPlayIcon);
+music.addEventListener('pause', setPlayIcon);
+function fade(to, ms, done) {
+  cancelAnimationFrame(fadeRaf);
+  const from = music.volume, t0 = performance.now();
+  const f = now => { const k = clamp((now - t0) / ms, 0, 1); try { music.volume = clamp(from + (to - from) * k, 0, 1); } catch (e) {} if (k < 1) fadeRaf = requestAnimationFrame(f); else if (done) done(); };
+  fadeRaf = requestAnimationFrame(f);
+}
+// start (or resume) the song with a soft fade-in; resolves true when sound is really playing
+function playSong(fromStart) {
+  if (!MUSIC || userMuted) return Promise.resolve(false);
+  if (playingNow()) return Promise.resolve(true);
+  if (!music.getAttribute('src')) music.src = MUSIC;
+  try { music.volume = 0; } catch (e) {}
+  if (fromStart) { try { music.currentTime = 0; } catch (e) {} }
+  music.muted = false;
+  let p; try { p = music.play(); } catch (e) { p = Promise.reject(e); }
+  return Promise.resolve(p).then(() => { fade(VOL, 2600); setPlayIcon(); return true; }).catch(() => { setPlayIcon(); return false; });
+}
+// inside the tap on a song button: unlock the element silently, so it may start a moment later, exactly when the needle lands
+function primeSong() {
+  if (!MUSIC || playingNow()) return;
+  if (!music.getAttribute('src')) music.src = MUSIC;
+  music.muted = true;
+  let p; try { p = music.play(); } catch (e) { p = Promise.reject(e); }
+  Promise.resolve(p).then(() => { if (music.muted) { music.pause(); try { music.currentTime = 0; } catch (e) {} } }).catch(() => {}).finally(() => { if (music.paused) music.muted = false; });
+}
+// the small play / pause button on the record player
+$('bPlay').addEventListener('click', () => {
+  if (playingNow() && !userMuted) { userMuted = true; setPlayIcon(); fade(0, 450, () => { if (userMuted) music.pause(); }); }
+  else { userMuted = false; setPlayIcon(); sfxReady(); playSong(false).then(setPlayIcon); }
+});
+function chime() {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = audioCtx.currentTime;
+    [880, 1318.5, 1760, 2637].forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t + i * .09);
+      g.gain.linearRampToValueAtTime(.07 / (i + 1), t + i * .09 + .02); g.gain.exponentialRampToValueAtTime(.0001, t + i * .09 + 1.6);
+      o.connect(g).connect(audioCtx.destination); o.start(t + i * .09); o.stop(t + i * .09 + 1.7);
+    });
+  } catch (e) {}
+}
+
+// ------------------------------------------------------------------ 2D sparkle layer: hearts & petals
+const fx = $('fx'), fc = fx.getContext('2d');
+let fxDpr = 1, pieces = [], rain = false, rainAcc = 0;
+const PCOL = ['#C8102E', '#920014', '#E5334A', '#F5EDE6', '#42000E', '#FFF6EF'];
+function burst(x, y, k) {
+  const n = Math.round((REDUCED ? 26 : 90) * k);
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, v = (2.5 + Math.random() * 7.5) * (innerWidth < 500 ? .85 : 1.1);
+    pieces.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3, rot: Math.random() * 6.3, vr: (Math.random() - .5) * .25, s: 6 + Math.random() * 10, life: 0, max: 1.6 + Math.random() * 1.4, heart: Math.random() < .5, c: PCOL[(Math.random() * PCOL.length) | 0], g: .13 });
+  }
+}
+function drawHeart(s) { fc.beginPath(); fc.moveTo(0, s * .35); fc.bezierCurveTo(-s, -s * .25, -s * .45, -s, 0, -s * .45); fc.bezierCurveTo(s * .45, -s, s, -s * .25, 0, s * .35); fc.fill(); }
+function fxFrame(dt) {
+  if (rain && !REDUCED) {
+    rainAcc += dt * 7;
+    while (rainAcc > 1 && pieces.length < 140) { rainAcc--; pieces.push({ x: Math.random() * innerWidth, y: -20, vx: (Math.random() - .5) * .6, vy: .8 + Math.random() * 1.3, rot: Math.random() * 6.3, vr: (Math.random() - .5) * .06, s: 6 + Math.random() * 9, life: 0, max: 30, heart: Math.random() < .35, c: PCOL[(Math.random() * PCOL.length) | 0], g: 0, sway: Math.random() * 6 }); }
+  }
+  fc.setTransform(fxDpr, 0, 0, fxDpr, 0, 0); fc.clearRect(0, 0, innerWidth, innerHeight);
+  const f = dt * 60;
+  pieces = pieces.filter(p => {
+    p.life += dt; if (p.life > p.max || p.y > innerHeight + 40) return false;
+    p.vy += p.g * f; p.vx *= Math.pow(.985, f); p.x += (p.vx + (p.sway !== undefined ? Math.sin(p.life * 1.6 + p.sway) * .7 : 0)) * f; p.y += p.vy * f; p.rot += p.vr * f;
+    const a = p.max > 20 ? Math.min(1, p.life * 2) * .85 : 1 - sstep(.6, 1, p.life / p.max);
+    fc.save(); fc.globalAlpha = a; fc.translate(p.x, p.y); fc.rotate(p.rot); fc.fillStyle = p.c;
+    if (p.heart) drawHeart(p.s); else { fc.beginPath(); fc.ellipse(0, 0, p.s * .55, p.s, 0, 0, 6.283); fc.fill(); fc.globalAlpha = a * .35; fc.fillStyle = '#fff'; fc.beginPath(); fc.ellipse(-p.s * .12, -p.s * .25, p.s * .14, p.s * .4, 0, 0, 6.283); fc.fill(); }
+    fc.restore(); return true;
+  });
+}
+
+// =================================================================== 3D: the bouquet as a cloud of points
+const cv = $('gl');
+const gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
+if (!gl) document.body.classList.add('nogl');
+
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const R = rng(54);
+const norm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const lerp3 = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
+
+const S = 0.0118;                       // spacing between points (world units)
+const POS = [], NOR = [], COL = [], GRP = [], SZ = [];
+const ID = { o: [0, 0, 0], x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
+function frameOf(o, axis, twist) {
+  const y = norm(axis); const ref = Math.abs(y[1]) < .92 ? [0, 1, 0] : [1, 0, 0];
+  let x = norm(cross(ref, y)); let z = cross(x, y);
+  const c = Math.cos(twist), s = Math.sin(twist);
+  const x2 = [x[0] * c + z[0] * s, x[1] * c + z[1] * s, x[2] * c + z[2] * s], z2 = [z[0] * c - x[0] * s, z[1] * c - x[1] * s, z[2] * c - x[2] * s];
+  return { o, x: x2, y, z: z2 };
+}
+function emit(F, p, n, c, g, z) {
+  POS.push(F.o[0] + F.x[0] * p[0] + F.y[0] * p[1] + F.z[0] * p[2], F.o[1] + F.x[1] * p[0] + F.y[1] * p[1] + F.z[1] * p[2], F.o[2] + F.x[2] * p[0] + F.y[2] * p[1] + F.z[2] * p[2]);
+  NOR.push(F.x[0] * n[0] + F.y[0] * n[1] + F.z[0] * n[2], F.x[1] * n[0] + F.y[1] * n[1] + F.z[1] * n[2], F.x[2] * n[0] + F.y[2] * n[1] + F.z[2] * n[2]);
+  COL.push(clamp(c[0], 0, 1), clamp(c[1], 0, 1), clamp(c[2], 0, 1)); GRP.push(g); SZ.push(z || 1);
+}
+// sample a parametric surface fn(s∈[0,1], u∈[-1,1]) with roughly even spacing
+function surf(fn, ns, nuFn, colFn, F, g, sp) {
+  const e = 1e-3; sp = sp || S;
+  for (let i = 0; i < ns; i++) {
+    const s0 = ns === 1 ? .5 : i / (ns - 1);
+    const nu = Math.max(1, Math.round(nuFn(s0)));
+    for (let j = 0; j < nu; j++) {
+      const u0 = nu === 1 ? 0 : -1 + 2 * j / (nu - 1);
+      const s = clamp(s0 + (R() - .5) * .7 / ns, 0, 1), u = nu === 1 ? 0 : clamp(u0 + (R() - .5) * 1.4 / nu, -1, 1);
+      const p = fn(s, u);
+      const a = fn(Math.min(1, s + e), u), b = fn(Math.max(0, s - e), u), c = fn(s, Math.min(1, u + e)), d = fn(s, Math.max(-1, u - e));
+      let n = cross([a[0] - b[0], a[1] - b[1], a[2] - b[2]], [c[0] - d[0], c[1] - d[1], c[2] - d[2]]);
+      n = Math.hypot(n[0], n[1], n[2]) < 1e-12 ? [0, 1, 0] : norm(n);
+      const j3 = sp * .28;
+      emit(F, [p[0] + (R() - .5) * j3, p[1] + (R() - .5) * j3, p[2] + (R() - .5) * j3], n, colFn(s, u, p), g, Math.max(1, sp / S));
+    }
+  }
+}
+function blob(F, c, r, n, colFn, g) { // small fuzzy ellipsoid
+  for (let i = 0; i < n; i++) { const z = 2 * R() - 1, a = R() * 6.283, k = Math.sqrt(1 - z * z); const d = [k * Math.cos(a), z, k * Math.sin(a)]; emit(F, [c[0] + d[0] * r[0], c[1] + d[1] * r[1], c[2] + d[2] * r[2]], d, colFn(d), g); }
+}
+function line(F, fn, len, rad, colFn, g, sp) { // thin stalk
+  const n = Math.max(2, Math.ceil(len / ((sp || S) * .55)));
+  for (let i = 0; i < n; i++) { const s = i / (n - 1), p = fn(s); emit(F, [p[0] + (R() - .5) * rad, p[1] + (R() - .5) * rad, p[2] + (R() - .5) * rad], norm([R() - .5, R() - .5, R() - .5]), colFn(s), g); }
+}
+const shade = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+const cmix = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
+
+// groups (used for the order in which things gather)
+const G_HANDLE = 0, G_RIBBON = 1, G_WRAP = 2, G_WRAP2 = 3, G_FILL = 4, G_LEAF = 5, G_ROSE = 6, G_LILY = 7, G_STAMEN = 8, G_BUD = 9;
+
+// --- wrapping paper
+const WY0 = -0.72, WH = 1.0;
+const wrapR = (q, a, folds, ph, k) => (0.13 + 0.86 * k * Math.pow(q, 1.25)) * (1 + 0.06 * Math.sin(folds * a + ph) * q);
+function wrapper() {
+  const paper = [0.15, 0.135, 0.14], blush = [0.42, 0.01, 0.09];   // black paper, dark burgundy layers
+  const outer = (s, u) => { const a = (u + 1) * Math.PI, qq = s; const y = WY0 + qq * (WH + 0.13 * Math.pow(qq, 3) * Math.cos(7 * a + .4)); const r = wrapR(qq, a, 7, .4, 1); return [r * Math.cos(a), y, r * Math.sin(a)]; };
+  const SW = S * 1.2;
+  surf(outer, Math.ceil(1.32 / SW), s => 2 * Math.PI * (0.13 + 0.86 * Math.pow(s, 1.25)) / SW, (s, u) => {
+    const a = (u + 1) * Math.PI, f = Math.sin(7 * a + .4);
+    const k = 0.86 + 0.12 * f * s + 0.08 * sstep(.86, 1, s) + (R() - .5) * .05;
+    return shade(cmix(paper, blush, .25 * sstep(.8, 1, s)), k);
+  }, ID, G_WRAP, SW);
+  // inner, lighter sheet peeking out above the outer one
+  const inner = (s, u) => { const a = (u + 1) * Math.PI + .45, qq = .7 + .3 * s; const y = WY0 + qq * (WH + 0.20 * Math.pow(qq, 3) * Math.cos(6 * a)) + .03; const r = wrapR(qq, a, 6, 0, .93) - .012; return [r * Math.cos(a), y, r * Math.sin(a)]; };
+  surf(inner, Math.ceil(.42 / SW), s => 2 * Math.PI * (0.13 + 0.80 * Math.pow(.7 + .3 * s, 1.25)) / SW, (s, u) => {
+    const a = (u + 1) * Math.PI + .45; return shade(blush, 0.80 + 0.12 * Math.sin(6 * a) + 0.1 * s + (R() - .5) * .05);
+  }, ID, G_WRAP2, SW);
+  // the handle below the ribbon
+  const handle = (s, u) => { const a = (u + 1) * Math.PI, y = -1.20 + .5 * s; const r = .108 + .012 * Math.sin(9 * a) + .09 * Math.pow(1 - s, 3); return [r * Math.cos(a), y, r * Math.sin(a)]; };
+  surf(handle, Math.ceil(.52 / S), s => 2 * Math.PI * (.11 + .09 * Math.pow(1 - s, 3)) / S, (s, u) => shade(paper, .78 + .12 * Math.sin(9 * (u + 1) * Math.PI) + (R() - .5) * .05), ID, G_HANDLE);
+}
+// --- satin ribbon & bow (cream with gold edges)
+function ribbon() {
+  const cream = [0.80, 0.05, 0.16], gold = [0.52, 0.0, 0.08];   // ruby satin, crimson edges
+  const rc = (s, u) => Math.abs(u) > .78 ? shade(gold, .95 + (R() - .5) * .1) : shade(cream, .86 + .14 * Math.sin(s * 40) * .3 + (R() - .5) * .04);
+  surf((s, u) => { const a = s * 2 * Math.PI, y = -.745 + u * .045, r = .132; return [r * Math.cos(a), y, r * Math.sin(a)]; }, Math.ceil(2 * Math.PI * .132 / S), () => Math.ceil(.09 / S) + 1, (s, u) => rc(s * 3, u), ID, G_RIBBON);
+  const K = [0, -.742, .15];
+  [-1, 1].forEach(sg => {
+    surf((s, u) => { const t = s * 2 * Math.PI, a = .1 + u * .021, b2 = .052 + u * .021; return [K[0] + sg * (.1 - a * Math.cos(t)), K[1] + .012 + b2 * Math.sin(t), K[2] + .03 * (1 - Math.cos(t)) + .01 * u]; }, Math.ceil(.55 / S), () => Math.ceil(.046 / S) + 1, rc, ID, G_RIBBON);
+    surf((s, u) => [K[0] + sg * (.015 + .07 * s) + u * .022, K[1] - .03 - .22 * s, K[2] + .01 + .04 * s * s + .015 * Math.sin(s * 5) + u * .006], Math.ceil(.24 / S), () => Math.ceil(.05 / S) + 1, rc, ID, G_RIBBON);
+  });
+  blob(ID, K, [.032, .028, .026], 90, d => shade(cream, .85 + .15 * d[1]), G_RIBBON);
+}
+// --- shadowy foliage inside the dome (so gaps look deep, not empty)
+const DC = [0, .38, 0], DR = [.84, .60, .84];
+function filler() {
+  const n = 12000, sp = S * 1.6;
+  for (let i = 0; i < n; i++) {
+    const zc = 1 - (1 - Math.cos(1.95)) * (i + .5) / n, th = Math.acos(zc), ph = i * 2.39996;
+    const d = [Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)];
+    const k = .9 + R() * .04;
+    const p = [DC[0] + d[0] * DR[0] * k, DC[1] + d[1] * DR[1] * k, DC[2] + d[2] * DR[2] * k];
+    const c = R() < .6 ? [0.05, 0.11, 0.06] : [0.13, 0.03, 0.06];
+    emit(ID, [p[0] + (R() - .5) * sp * .5, p[1] + (R() - .5) * sp * .5, p[2] + (R() - .5) * sp * .5], d, shade(c, .6 + R() * .5), G_FILL, 1.65);
+  }
+}
+// --- roses: a spiral of cupped petals
+function rose(F, Rr, base) {
+  const N = 15, a0r = R() * 6.28, SR = S * 1.32;
+  for (let k = 0; k < N; k++) {
+    const qk = k / (N - 1), a0 = a0r + k * 2.39996;
+    const Lp = Rr * (0.62 + 0.5 * qk), e0 = Math.PI / 2 - .05 - .22 * qk, kap = .1 + 1.6 * qk * qk;
+    const b = Rr * (.03 + .24 * qk), hb = -Rr * (.05 + .45 * qk), hw = .95 + .35 * (1 - qk);
+    const prof = s => { const e = e0 - kap * s; let rad = b + Lp * (Math.sin(e0) - Math.sin(e)) / kap, h = hb + Lp * (Math.cos(e) - Math.cos(e0)) / kap; const cu = .35 * qk * s * s * s; return [rad + cu * Rr * .4, h - cu * Rr * .25]; };
+    const fn = (s, u) => { const [rad, h] = prof(s); const th = a0 + u * hw * (.74 + .26 * Math.sin(Math.PI * s)); const rr = rad + Rr * .05 * u * u * s; return [rr * Math.cos(th), h - Rr * .06 * u * u * s * qk, rr * Math.sin(th)]; };
+    surf(fn, Math.max(3, Math.ceil(Lp * 1.15 / SR)), s => 2 + 2 * hw * (prof(s)[0] + .004) / SR, (s, u) => {
+      const k2 = (.5 + .5 * (.35 + .65 * s) * (.55 + .45 * qk)) + .12 * s * s * s + (R() - .5) * .05;
+      return shade(base, k2 * (1 - .12 * u * u));
+    }, F, G_ROSE, SR);
+  }
+}
+// --- stargazer lilies: six recurved tepals, white margins, crimson heart & dark spots, long stamens
+function lily(F, Lw) {
+  const tw = R() * 6.28, sl = S * .82;
+  for (let k = 0; k < 6; k++) {
+    const outer = k % 2 === 0, ph = tw + k * Math.PI / 3, len = Lw * (outer ? 1 : .94), W = outer ? .15 : .18;
+    const e0 = .92 + R() * .12, kap = 2.0 + R() * .3;
+    const d = [Math.cos(ph), 0, Math.sin(ph)], t = [-Math.sin(ph), 0, Math.cos(ph)];
+    const w = s => W * len * Math.pow(Math.sin(Math.PI * Math.min(1, .07 + s * .95)), .7);
+    const fn = (s, u) => {
+      const e = e0 - kap * s, rad = .02 * Lw + len * (Math.sin(e0) - Math.sin(e)) / kap, h = len * (Math.cos(e) - Math.cos(e0)) / kap;
+      const ww = w(s), au = Math.abs(u), lift = .22 * ww * Math.pow(au, 1.5) + .012 * Lw * Math.sin(26 * s + k * 2) * Math.pow(au, 4);
+      const nx = -Math.sin(e), ny = Math.cos(e);
+      return [d[0] * (rad + nx * lift) + t[0] * u * ww, h + ny * lift, d[2] * (rad + nx * lift) + t[2] * u * ww];
+    };
+    const pink = outer ? [0.86, 0.07, 0.20] : [0.78, 0.04, 0.16], white = [0.97, 0.93, 0.90];
+    surf(fn, Math.ceil(len * 1.3 / sl), s => 2 + 2 * w(s) / sl, (s, u) => {
+      const au = Math.abs(u);
+      let c = cmix(pink, white, sstep(.48, .93, au + .18 * s));
+      c = cmix(c, [0.42, 0.0, 0.08], (1 - sstep(0, .2, au)) * sstep(.08, .3, s) * .65);
+      c = cmix([0.82, 0.88, 0.48], c, sstep(.03, .17, s));
+      if (s > .1 && s < .72 && au < .8 && R() < .09) c = [0.27, 0.0, 0.05];
+      return shade(c, .92 + (R() - .5) * .08);
+    }, F, G_LILY, sl);
+  }
+  // stamens
+  for (let m = 0; m < 6; m++) {
+    const ph = tw + m * Math.PI / 3 + Math.PI / 6, d = [Math.cos(ph), 0, Math.sin(ph)], lf = Lw * (.58 + R() * .08), e0 = 1.3, kap = .9;
+    const at = s => { const e = e0 - kap * s; const rad = .01 + lf * (Math.sin(e0) - Math.sin(e)) / kap, h = .02 * Lw + lf * (Math.cos(e) - Math.cos(e0)) / kap; return [d[0] * rad, h, d[2] * rad]; };
+    line(F, at, lf, .004, () => shade([0.84, 0.91, 0.72], .9 + R() * .1), G_STAMEN, sl);
+    const tip = at(1);
+    blob(F, tip, [.03 * Lw + Math.abs(d[2]) * .02 * Lw, .016 * Lw, .03 * Lw + Math.abs(d[0]) * .02 * Lw], 46, () => shade([0.72, 0.30, 0.10], .8 + R() * .3), G_STAMEN);
+  }
+  const lp = .7 * Lw;
+  line(F, s => [.02 * Lw * s, .02 * Lw + lp * s, .04 * Lw * s * s], lp, .005, () => [0.80, 0.88, 0.62], G_STAMEN, sl);
+  blob(F, [.02 * Lw, .02 * Lw + lp, .04 * Lw], [.024 * Lw, .02 * Lw, .024 * Lw], 30, () => shade([0.48, 0.12, 0.18], .8 + R() * .3), G_STAMEN);
+}
+function bud(F, len) {
+  const n = Math.ceil(len * .09 * 6.3 * len / (S * S) * .6);
+  for (let i = 0; i < n; i++) { const s = R(), a = R() * 6.283, r = .035 * Math.pow(Math.sin(Math.PI * Math.min(1, .1 + s * .95)), .8) * (len / .17); const p = [r * Math.cos(a), s * len, r * Math.sin(a)]; emit(F, p, [Math.cos(a), .2, Math.sin(a)], shade(cmix([0.48, 0.66, 0.36], [0.84, 0.08, 0.20], sstep(.25, .85, s)), .8 + R() * .2), G_BUD); }
+}
+function leaf(o, dir, len, wid) {
+  const y = norm(dir), up = [0, 1, 0], z = norm([up[0] - y[0] * y[1], up[1] - y[1] * y[1], up[2] - y[2] * y[1]]), x = cross(y, z);
+  const F = { o, x, y, z };
+  const w = s => wid * Math.pow(Math.sin(Math.PI * Math.min(1, .05 + s)), .8);
+  surf((s, u) => [u * w(s), s * len, -.28 * len * s * s + .25 * w(s) * Math.abs(u)], Math.ceil(len * 1.1 / S), s => 2 + 2 * w(s) / S, (s, u) => shade(cmix([0.30, 0.50, 0.24], [0.12, 0.30, 0.13], sstep(0, .25, Math.abs(u))), .8 + .3 * s * (1 - Math.abs(u)) + (R() - .5) * .08), F, G_LEAF);
+}
+// --- arrange the dome
+const LILIES = [];
+function bouquet() {
+  wrapper(); ribbon(); filler();
+  const N = 34, maxT = 1.5;
+  for (let k = 0; k < N; k++) {
+    const th = Math.acos(1 - (1 - Math.cos(maxT)) * (k + .5) / N), ph = k * 2.39996 + .6;
+    const d = [Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)];
+    const p = [DC[0] + d[0] * DR[0], DC[1] + d[1] * DR[1], DC[2] + d[2] * DR[2]];
+    const nrm = norm([d[0] / DR[0], d[1] / DR[1], d[2] / DR[2]]);
+    const axis = norm([nrm[0], nrm[1] + .3, nrm[2]]);
+    if (k % 3 === 1) { const F = frameOf(p, axis, R() * 6.28); lily(F, .31 + R() * .06); LILIES.push({ o: p, axis, F }); }
+    else {
+      const Rr = .16 + R() * .035, base = k % 4 === 0 ? [0.96, 0.93, 0.90] : (k % 5 === 2 ? [0.40, 0.0, 0.08] : (k % 2 ? [0.80, 0.05, 0.17] : [0.62, 0.0, 0.09]));
+      rose(frameOf([p[0] - axis[0] * .03, p[1] - axis[1] * .03, p[2] - axis[2] * .03], axis, R() * 6.28), Rr, base);
+    }
+  }
+  for (let k = 0; k < 4; k++) { const ph = k * 1.7 + .3, th = .5 + k * .28; const d = [Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)]; const p = [DC[0] + d[0] * DR[0] * .98, DC[1] + d[1] * DR[1] * .98, DC[2] + d[2] * DR[2] * .98]; bud(frameOf(p, norm([d[0], d[1] + .6, d[2]]), 0), .17); }
+  for (let k = 0; k < 16; k++) { const ph = k * 2 * Math.PI / 16 + R() * .25, th = 1.38 + R() * .22; const d = [Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)]; const p = [DC[0] + d[0] * DR[0] * .95, DC[1] + d[1] * DR[1] * .95, DC[2] + d[2] * DR[2] * .95]; leaf(p, norm([d[0], -.15 + R() * .3, d[2]]), .22 + R() * .08, .055); }
+}
+
+// --- the butterfly (blue morpho), built in its own space: x = right wing, y = back, z = head
+const BF = { pos: [], col: [], w: [] };
+function butterfly() {
+  const st = .026;
+  const wings = [{ c: [.48, .2], r: [.56, .31], rot: .45, e: 2.5, fore: true }, { c: [.34, -.24], r: [.40, .33], rot: -.5, e: 2.1, fore: false }];
+  for (const W of wings) for (let x = 0.035; x < 1.1; x += st) for (let z = -.75; z < .85; z += st) {
+    const dx = x - W.c[0], dz = z - W.c[1], cs = Math.cos(-W.rot), sn = Math.sin(-W.rot);
+    const lx = dx * cs - dz * sn, lz = dx * sn + dz * cs;
+    const m = Math.pow(Math.pow(Math.abs(lx) / W.r[0], W.e) + Math.pow(Math.abs(lz) / W.r[1], W.e), 1 / W.e);
+    if (m > 1) continue;
+    const th = Math.atan2(lz, lx);
+    let c;
+    if (m > .8) { c = [0.03, 0.03, 0.07]; if (W.fore && m > .83 && m < .95) { const f = ((th / Math.PI * 7) % 1 + 1) % 1; if (f > .38 && f < .62) c = [0.92, 0.94, 1.0]; } }
+    else { c = cmix([0.05, 0.22, 0.78], [0.30, 0.72, 1.0], sstep(.05, .65, m)); c = cmix([0.05, 0.08, 0.26], c, sstep(.05, .22, x)); const v = ((th / Math.PI * 6) % 1 + 1) % 1; if (v < .06) c = shade(c, .7); }
+    for (const sg of [-1, 1]) { BF.pos.push(sg * (x + (R() - .5) * st * .3), (R() - .5) * .004, z + (R() - .5) * st * .3); BF.col.push(...c); BF.w.push(1); }
+  }
+  for (let i = 0; i < 520; i++) { const z = -.6 + R() * 1.12, rr = z > -.05 && z < .32 ? .075 : .055 * Math.sqrt(Math.max(.05, 1 - Math.pow((z + .2) / .5, 2))); const a = R() * 6.283; BF.pos.push(Math.cos(a) * rr, Math.sin(a) * rr, z); BF.col.push(...shade([0.07, 0.06, 0.09], .7 + R() * .5)); BF.w.push(0); }
+  for (let i = 0; i < 70; i++) { const a = R() * 6.283, k = Math.acos(2 * R() - 1); BF.pos.push(.06 * Math.sin(k) * Math.cos(a), .06 * Math.sin(k) * Math.sin(a), .56 + .06 * Math.cos(k)); BF.col.push(.08, .07, .1); BF.w.push(0); }
+  for (const sg of [-1, 1]) for (let i = 0; i < 60; i++) { const s = i / 59; BF.pos.push(sg * (.03 + .2 * s), .04 + .1 * s * s, .58 + .4 * s); BF.col.push(.1, .09, .12); BF.w.push(0); if (s > .9) for (let j = 0; j < 4; j++) { BF.pos.push(sg * (.03 + .2 * s) + (R() - .5) * .03, .04 + .1 * s * s + (R() - .5) * .03, .58 + .4 * s); BF.col.push(.12, .1, .14); BF.w.push(0); } }
+}
+
+// --- "54 ♡" in gold leaf on the front of the wrapping paper
+const FOIL = { pos: [], start: [], col: [], p: [] };
+function foil() {
+  const c = document.createElement('canvas'); c.width = 640; c.height = 240; const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = '600 184px "Cormorant Garamond", Georgia, "Times New Roman", serif';
+  x.fillText('54 ♡', 320, 128);
+  const img = x.getImageData(0, 0, 640, 240).data, step = 3, pts = [];
+  for (let yy = 0; yy < 240; yy += step) for (let xx = 0; xx < 640; xx += step) if (img[(yy * 640 + xx) * 4 + 3] > 120) pts.push([xx, yy]);
+  if (!pts.length) return;
+  let mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9; pts.forEach(p => { mnx = Math.min(mnx, p[0]); mxx = Math.max(mxx, p[0]); mny = Math.min(mny, p[1]); mxy = Math.max(mxy, p[1]); });
+  const sc = .62 / (mxx - mnx), cx = (mnx + mxx) / 2, cy = (mny + mxy) / 2;
+  for (const [px, py] of pts) {
+    const tx = (px - cx) * sc, ty = -(py - cy) * sc, y = -.24 + ty, qq = (y - WY0) / WH;
+    let r = .13 + .86 * Math.pow(qq, 1.25), a = Math.PI / 2 - tx / r;
+    r = wrapR(qq, a, 7, .4, 1) + .016;
+    FOIL.pos.push(r * Math.cos(a), y, r * Math.sin(a));
+    const sa = R() * 6.283, sr = .9 + R() * 1.4; FOIL.start.push(Math.cos(sa) * sr, .9 + R() * 1.2, Math.sin(sa) * sr);
+    const g = (tx + .31) / .62; FOIL.col.push(...cmix([1.0, 0.95, 0.90], [1.0, 0.84, 0.82], g));
+    FOIL.p.push(.15 + g * 1.1 + R() * .35, R(), 1.0 + R() * .5, 0);
+  }
+}
+// --- gold dust floating around
+const DUST = { pos: [], start: [], col: [], p: [] };
+function dust() { for (let i = 0; i < 340; i++) { const a = R() * 6.283, r = .5 + Math.sqrt(R()) * 2.2; DUST.pos.push(Math.cos(a) * r, -1.5 + R() * 3.4, Math.sin(a) * r - .2); DUST.start.push(0, 0, 0); DUST.col.push(...(R() < .6 ? [1.0, 0.93, 0.88] : [1.0, 0.12, 0.22])); DUST.p.push(0, R(), .6 + R() * 1.4, 0); } }
+
+// ------------------------------------------------------------------ build everything
+let NPTS = 0, TA = 8.2;
+const t0build = performance.now();
+if (gl) { bouquet(); butterfly(); dust(); NPTS = POS.length / 3; }
+const buildMs = performance.now() - t0build;
+if (window.__count) { const g = {}; GRP.forEach(x => g[x] = (g[x] || 0) + 1); window.__groups = g; }
+
+// assembly order & starting cloud
+let ASTART, ADEL;
+if (gl) {
+  let ymin = 1e9, ymax = -1e9; for (let i = 1; i < POS.length; i += 3) { ymin = Math.min(ymin, POS[i]); ymax = Math.max(ymax, POS[i]); }
+  const GD = [0, .9, .2, .7, 1.4, 1.7, 1.9, 2.4, 3.0, 2.6];
+  ASTART = new Float32Array(NPTS * 3); ADEL = new Float32Array(NPTS * 2);
+  for (let i = 0; i < NPTS; i++) {
+    const px = POS[i * 3], py = POS[i * 3 + 1], pz = POS[i * 3 + 2], hn = (py - ymin) / (ymax - ymin);
+    const d = norm([px + (R() - .5) * .8, py - .1 + (R() - .5) * .8, pz + (R() - .5) * .8]), dist = 2.4 + 2.6 * R();
+    ASTART[i * 3] = d[0] * dist; ASTART[i * 3 + 1] = .1 + d[1] * dist + (R() - .3) * 1.2; ASTART[i * 3 + 2] = d[2] * dist;
+    ADEL[i * 2] = (GD[GRP[i]] + 2.6 * hn + .9 * R()) * (REDUCED ? .25 : 1); ADEL[i * 2 + 1] = R();
+  }
+  if (REDUCED) TA = 8.2 * .25 + 1.7;
+}
+
+// ------------------------------------------------------------------ WebGL plumbing
+function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+function prog(vs, fs) { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u = {}, a = {}; const nu = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < nu; i++) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } const na = gl.getProgramParameter(p, gl.ACTIVE_ATTRIBUTES); for (let i = 0; i < na; i++) { const n = gl.getActiveAttrib(p, i).name; a[n] = gl.getAttribLocation(p, n); } return { p, u, a }; }
+function buf(data, usage) { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, usage || gl.STATIC_DRAW); return b; }
+function attr(P, name, b, size, type, normalized) { const loc = P.a[name]; if (loc === undefined || loc < 0) return; gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, type || gl.FLOAT, !!normalized, 0, 0); }
+function offAttrs(P) { for (const k in P.a) gl.disableVertexAttribArray(P.a[k]); }
+
+const VS_B = `
+attribute vec3 aPos; attribute vec3 aStart; attribute vec3 aNor; attribute vec3 aCol; attribute vec2 aD; attribute float aS;
+uniform mat4 uP, uV, uM; uniform float uT, uPx, uDim; uniform vec2 uShift;
+varying vec3 vCol;
+void main(){
+  float tl = clamp((uT - aD.x) / 1.7, 0., 1.);
+  float e = 1. - pow(1. - tl, 3.);
+  vec3 p = mix(aStart, aPos, e);
+  float ang = (1. - e) * (2.2 + aD.y * 2.5), c = cos(ang), s = sin(ang);
+  p.xz = vec2(c * p.x - s * p.z, s * p.x + c * p.z);
+  vec4 vp = uV * uM * vec4(p, 1.);
+  gl_Position = uP * vp; gl_Position.xy += uShift * gl_Position.w;
+  gl_PointSize = tl <= 0. ? 0. : clamp(uPx * aS / max(-vp.z, .1) * (1. + (1. - e) * .7), 1., 40.);
+  vec3 n = normalize((uV * uM * vec4(aNor, 0.)).xyz), V = normalize(-vp.xyz);
+  if (dot(n, V) < 0.) n = -n;
+  vec3 L = normalize(vec3(-.32, .58, .75));
+  float d = max(dot(n, L), 0.), sp = pow(max(dot(reflect(-L, n), V), 0.), 22.), rim = pow(1. - max(dot(n, V), 0.), 3.);
+  vec3 col = aCol * (.40 + .78 * d) + sp * .26 * vec3(1., .94, .92) + rim * .2 * vec3(1., .12, .2);
+  col = mix(col, vec3(1., .78, .76) * 1.15, (1. - e) * .8);
+  vCol = col * uDim;
+}`;
+const FS_DOT = `precision mediump float; varying vec3 vCol;
+void main(){ vec2 c = gl_PointCoord - .5; float r = dot(c, c); if (r > .25) discard; gl_FragColor = vec4(vCol * (1. - r * 1.15), 1.); }`;
+const VS_F = `
+attribute vec3 aPos; attribute vec3 aCol; attribute float aW;
+uniform mat4 uP, uV, uM, uB; uniform float uFlap, uPx, uDim; uniform vec2 uShift;
+varying vec3 vCol;
+void main(){
+  vec3 p = aPos; float sx = p.x < 0. ? -1. : 1.;
+  float a = uFlap * aW * (1. - .12 * step(p.z, 0.));
+  vec3 q = vec3(p.x * cos(a), p.y + abs(p.x) * sin(a), p.z);
+  vec3 n = aW > .5 ? vec3(-sx * sin(a), cos(a), 0.) : normalize(vec3(p.x, p.y, 0.) + vec3(0., .0001, 0.));
+  vec4 vp = uV * uM * uB * vec4(q, 1.);
+  gl_Position = uP * vp; gl_Position.xy += uShift * gl_Position.w;
+  gl_PointSize = clamp(uPx / max(-vp.z, .1), 1., 22.);
+  vec3 nv = normalize((uV * uM * uB * vec4(n, 0.)).xyz), V = normalize(-vp.xyz);
+  if (dot(nv, V) < 0.) nv = -nv;
+  vec3 L = normalize(vec3(-.45, .75, .6));
+  float d = max(dot(nv, L), 0.), fr = pow(1. - abs(dot(nv, V)), 2.);
+  vec3 col = aCol * (.45 + .8 * d) + aW * fr * vec3(.08, .32, .5) * step(.1, aCol.b) + pow(max(dot(reflect(-L, nv), V), 0.), 18.) * .35;
+  vCol = col * uDim;
+}`;
+const VS_G = `
+attribute vec3 aPos; attribute vec3 aStart; attribute vec3 aCol; attribute vec4 aP;
+uniform mat4 uP, uV, uM; uniform float uT, uTime, uPx, uAlpha; uniform mediump float uMode; uniform vec2 uShift;
+varying vec3 vCol; varying float vA;
+void main(){
+  vec3 p = aPos; float a = 1.;
+  if (uMode < .5) {
+    p.x += sin(uTime * .21 + aP.y * 6.) * .12; p.z += cos(uTime * .17 + aP.y * 5.) * .12;
+    p.y = mod(p.y + uTime * .05 * (.4 + aP.y) + 1.5, 3.4) - 1.5;
+    a = .3 + .7 * pow(.5 + .5 * sin(uTime * (1.2 + aP.y * 2.) + aP.y * 40.), 3.);
+  } else if (uMode < 2.5) {
+    float tl = clamp((uT - aP.x) / 1.3, 0., 1.), e = 1. - pow(1. - tl, 3.);
+    p = mix(aStart, aPos, e);
+    a = tl * (uMode > 1.5 ? 1. : .78 + .22 * sin(uTime * 3. + aP.y * 30.) + .6 * pow(max(sin(uTime * 1.3 + aP.y * 60.), 0.), 30.));
+  } else { a = aP.x; }
+  vec4 vp = uV * uM * vec4(p, 1.);
+  gl_Position = uP * vp; gl_Position.xy += uShift * gl_Position.w;
+  gl_PointSize = clamp(uPx * aP.z / max(-vp.z, .1), 1., 40.);
+  vCol = aCol; vA = a * uAlpha;
+}`;
+const FS_G = `precision mediump float; varying vec3 vCol; varying float vA; uniform mediump float uMode;
+void main(){ float r = length(gl_PointCoord - .5) * 2.; if (r > 1.) discard; float f = uMode > 1.5 && uMode < 2.5 ? smoothstep(1., .2, r) : smoothstep(1., 0., r) * (.55 + .45 * smoothstep(.45, 0., r)); gl_FragColor = vec4(vCol * vA * f, vA * f); }`;
+
+let PB, PF, PG, bufs = {};
+const trailN = 220, trail = { pos: new Float32Array(trailN * 3), p: new Float32Array(trailN * 4), col: new Float32Array(trailN * 3), vel: new Float32Array(trailN * 3), head: 0 };
+if (gl) {
+  try {
+    PB = prog(VS_B, FS_DOT); PF = prog(VS_F, FS_DOT); PG = prog(VS_G, FS_G);
+    bufs.bPos = buf(new Float32Array(POS)); bufs.bStart = buf(ASTART); bufs.bNor = buf(new Float32Array(NOR)); bufs.bCol = buf(new Uint8Array(COL.map(v => Math.round(v * 255)))); bufs.bD = buf(ADEL); bufs.bS = buf(new Float32Array(SZ));
+    bufs.fPos = buf(new Float32Array(BF.pos)); bufs.fCol = buf(new Float32Array(BF.col)); bufs.fW = buf(new Float32Array(BF.w));
+    bufs.dPos = buf(new Float32Array(DUST.pos)); bufs.dStart = buf(new Float32Array(DUST.start)); bufs.dCol = buf(new Float32Array(DUST.col)); bufs.dP = buf(new Float32Array(DUST.p));
+    for (let i = 0; i < trailN; i++) { const c = R() < .5 ? [.55, .85, 1] : [.85, .95, 1]; trail.col.set(c, i * 3); }
+    bufs.tPos = buf(trail.pos, gl.DYNAMIC_DRAW); bufs.tP = buf(trail.p, gl.DYNAMIC_DRAW); bufs.tCol = buf(trail.col);
+  } catch (e) { console.error(e); document.body.classList.add('nogl'); }
+}
+let foilReady = false;
+function buildFoil() {
+  if (!gl || foilReady) return; foil(); if (!FOIL.pos.length) return;
+  bufs.oPos = buf(new Float32Array(FOIL.pos)); bufs.oStart = buf(new Float32Array(FOIL.start)); bufs.oCol = buf(new Float32Array(FOIL.col)); bufs.oP = buf(new Float32Array(FOIL.p));
+  bufs.hCol = buf(new Float32Array(FOIL.pos.length).fill(.16)); foilReady = true;
+}
+
+// ------------------------------------------------------------------ matrices
+const m4 = {
+  persp(fy, asp, n, f) { const t = 1 / Math.tan(fy / 2), r = new Float32Array(16); r[0] = t / asp; r[5] = t; r[10] = (f + n) / (n - f); r[11] = -1; r[14] = 2 * f * n / (n - f); return r; },
+  mul(a, b) { const r = new Float32Array(16); for (let c = 0; c < 4; c++) for (let rr = 0; rr < 4; rr++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + rr] * b[c * 4 + k]; r[c * 4 + rr] = s; } return r; },
+  rotX(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]); },
+  rotY(a) { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]); },
+  tr(x, y, z) { return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1]); },
+  basis(x, y, z, p, s) { return new Float32Array([x[0] * s, x[1] * s, x[2] * s, 0, y[0] * s, y[1] * s, y[2] * s, 0, z[0] * s, z[1] * s, z[2] * s, 0, p[0], p[1], p[2], 1]); },
+  ident() { return m4.tr(0, 0, 0); },
+};
+
+// ------------------------------------------------------------------ camera & touch
+const FOV = 35 * Math.PI / 180, TANV = Math.tan(FOV / 2);
+let W = 1, H = 1, DPR = 1;
+const cam = { yaw: .5, pitch: .17, user: 1, sx: 0, sy: 0, hh: .8, hw: .9, dim: 1, tSx: 0, tSy: 0, tHH: .8, tHW: .9, tDim: 1, yawV: 0 };
+let lastTouch = -1e9;
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, NPTS > 0 && Math.min(innerWidth, innerHeight) < 500 ? 2 : 1.75) * Math.pow(.78, perfDrops || 0);
+  W = Math.round(innerWidth * DPR); H = Math.round(innerHeight * DPR);
+  if (gl) { cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); }
+  fxDpr = Math.min(window.devicePixelRatio || 1, 2); fx.width = Math.round(innerWidth * fxDpr); fx.height = Math.round(innerHeight * fxDpr);
+  setView();
+}
+const wide = () => innerWidth / innerHeight > 1.05;
+function setView() {
+  // place the bouquet in the space the text leaves free (measured from the real panels)
+  const wd = wide(), rtl = document.documentElement.dir === 'rtl', Hh = innerHeight, bar = 64;
+  let cx = 0, cy = 0, hh = .8, hw = .9, dim = 1;
+  const panelEl = scene === 'sLetter' ? $('sheet') : scene && $(scene) ? $(scene).querySelector('.panel') : null;
+  if (panelEl && !['sStart', 'sEmpty'].includes(scene)) {
+    if (wd) { cx = rtl ? -.48 : .48; hh = .68; hw = .44; }
+    else {
+      const top = Hh - panelEl.offsetHeight, free = clamp((top - bar) / Hh, .22, .8);
+      cy = 1 - 2 * (bar / Hh + free / 2); hh = free * .86; hw = .92;
+    }
+    if (scene === 'sVinyl') dim = .7;
+  }
+  cam.tSx = cx; cam.tSy = cy; cam.tHH = hh; cam.tHW = hw; cam.tDim = dim;
+}
+const ptrs = new Map(); let pinch0 = 0, user0 = 1;
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); lastTouch = performance.now(); if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); user0 = cam.user; } });
+cv.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId)) return; const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); lastTouch = performance.now();
+  if (ptrs.size === 1) { const dx = e.clientX - prev[0], dy = e.clientY - prev[1]; cam.yaw += dx * .009; cam.yawV = dx * .009; cam.pitch = clamp(cam.pitch + dy * .006, -.35, .8); }
+  else if (ptrs.size === 2 && pinch0) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); cam.user = clamp(user0 * pinch0 / d, .42, 1.8); }
+});
+const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = 0; };
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('wheel', e => { e.preventDefault(); cam.user = clamp(cam.user * Math.exp(e.deltaY * .0012), .42, 1.8); lastTouch = performance.now(); }, { passive: false });
+addEventListener('resize', resize);
+
+// ------------------------------------------------------------------ assembly clock (forward, or backwards to scatter)
+const asm = { t: -1, dir: 0, speed: 1, on: false };
+function assemble(speed) { asm.on = true; asm.t = 0; asm.dir = 1; asm.speed = speed || 1; }
+let foilT = -1, foilOn = false;
+async function reassemble() {
+  if (reassemble.busy) return; reassemble.busy = true;
+  asm.on = true; asm.speed = 1; asm.dir = -4; foilOn = false; bfly.land(false);
+  await new Promise(res => { const chk = () => (asm.t <= 0 ? res() : setTimeout(chk, 60)); chk(); });
+  asm.dir = 1; asm.speed = 1.25; reassemble.busy = false;
+  scheduleAfterAssembly();
+}
+function scheduleAfterAssembly() {
+  clearTimeout(scheduleAfterAssembly.t1); clearTimeout(scheduleAfterAssembly.t2);
+  const left = Math.max(0, (TA - asm.t) / asm.speed) * 1000;
+  scheduleAfterAssembly.t1 = setTimeout(() => { buildFoil(); foilOn = true; foilT = 0; }, (left + 200) / SPEED);
+  scheduleAfterAssembly.t2 = setTimeout(() => { if (status !== 'claimed') bfly.land(true); }, (left * .75 + 600) / SPEED);
+}
+
+// ------------------------------------------------------------------ butterfly flight
+const bfly = {
+  w: 0, wT: 0, from: 0, dur: 2.6, t: 0, on: false, enter: 0, landAt: null,
+  land(v) { const tg = v ? 1 : 0; if (this.wT === tg) return; this.from = this.w; this.wT = tg; this.k = 0; this.dur = v ? 2.8 : 1.8; },
+  k: 1,
+};
+function orbitPos(t) { const a = .52 * t + 2.2, r = 1.22 + .14 * Math.sin(.7 * t); return [r * Math.cos(a), .58 + .32 * Math.sin(.9 * t), r * Math.sin(a)]; }
+function flyPos(t) { const o = orbitPos(t); if (t >= 3.2) return o; const k = sstep(0, 3.2, t), far = [-3.4, 1.9, 2.4]; return lerp3(far, o, k); }
+function landSpot() {
+  if (!bfly.landAt && LILIES.length) {
+    let best = LILIES[0], bs = -1e9; for (const L0 of LILIES) { const s = L0.o[1] + .35 * L0.o[2]; if (s > bs) { bs = s; best = L0; } }
+    const a = best.axis; bfly.landAt = { p: [best.o[0] + a[0] * .07, best.o[1] + a[1] * .07, best.o[2] + a[2] * .07], up: a, fwd: norm(cross(a, [1, 0, 0])) };
+  }
+  return bfly.landAt || { p: [0, .9, 0], up: [0, 1, 0], fwd: [0, 0, 1] };
+}
+function bflyPose(t, dt) {
+  if (bfly.k < 1) { bfly.k = Math.min(1, bfly.k + dt / bfly.dur); bfly.w = mix(bfly.from, bfly.wT, sstep(0, 1, bfly.k)); }
+  const Ls = landSpot(), w = bfly.w;
+  const P = tt => { const f = flyPos(tt); const ww = w; const arc = Math.sin(Math.PI * ww) * .28; return [mix(f[0], Ls.p[0], ww), mix(f[1], Ls.p[1], ww) + arc, mix(f[2], Ls.p[2], ww)]; };
+  const p = P(t), p2 = P(t + .05);
+  let fwd = norm([p2[0] - p[0], p2[1] - p[1] + 1e-5, p2[2] - p[2]]);
+  if (Math.hypot(p2[0] - p[0], p2[1] - p[1], p2[2] - p[2]) < 1e-4) fwd = Ls.fwd;
+  const ww = sstep(.7, 1, w);
+  fwd = norm(lerp3(fwd, Ls.fwd, ww));
+  let upv = norm(lerp3([0, 1, 0], Ls.up, ww));
+  const x = norm(cross(upv, fwd)); upv = cross(fwd, x);
+  const fast = .18 + 1.0 * (.5 + .5 * Math.sin(t * 2 * Math.PI * 5.2));
+  const rest = 1.2 + .2 * Math.sin(t * 1.6) + .35 * Math.pow(Math.max(0, Math.sin(t * .55)), 10) * Math.sin(t * 14);
+  return { p, x, y: upv, z: fwd, flap: mix(fast, rest, ww), flying: w < .9 };
+}
+
+// ------------------------------------------------------------------ render loop
+let last = performance.now(), clock = 0, flyClock = 0, started = false;
+const IDM = m4.ident();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000) * SPEED; last = now; clock += dt;
+  fxFrame(dt); vinylFrame(dt / SPEED);
+  if (gl && PB && started) { draw(dt); if (document.visibilityState === 'visible') adaptQuality(dt / SPEED); }
+  requestAnimationFrame(frame);
+}
+let perfN = 0, perfSum = 0, perfDrops = 0;
+function adaptQuality(realDt) {
+  // phones that struggle get a lighter canvas instead of a stuttering bouquet
+  perfN++; perfSum += realDt;
+  if (perfN < 90) return;
+  const avg = perfSum / perfN; perfN = 0; perfSum = 0;
+  if (avg > 1 / 34 && DPR > 1.05 && perfDrops < 3) { perfDrops++; DPR = Math.max(1, DPR * .78); W = Math.round(innerWidth * DPR); H = Math.round(innerHeight * DPR); cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); }
+}
+function draw(dt) {
+  if (asm.on) { asm.t = clamp(asm.t + dt * asm.dir * asm.speed, 0, TA + 2); }
+  if (foilOn && !bfly.frozen) foilT += dt;
+  if (!bfly.frozen) flyClock += dt;
+  // camera easing
+  const k = 1 - Math.exp(-dt * 2.2);
+  cam.sx += (cam.tSx - cam.sx) * k; cam.sy += (cam.tSy - cam.sy) * k; cam.hh += (cam.tHH - cam.hh) * k; cam.hw += (cam.tHW - cam.hw) * k; cam.dim += (cam.tDim - cam.dim) * k;
+  if (performance.now() - lastTouch > 2600 && ptrs.size === 0) { cam.yawV *= Math.pow(.05, dt); cam.yaw += dt * (REDUCED ? .06 : .17) + cam.yawV * .2; }
+  const asp = W / H, halfH = 1.2, halfW = 1.06;
+  const dist = Math.max(halfH / (TANV * cam.hh), halfW / (TANV * asp * cam.hw)) * cam.user;
+  const P = m4.persp(FOV, asp, .05, 40), V = m4.tr(0, .06, -dist);
+  const M = m4.mul(m4.rotX(cam.pitch), m4.rotY(cam.yaw));
+  const shift = [cam.sx, cam.sy];
+  const pxk = (H / 2) / TANV;
+  gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.BLEND);
+  // bouquet
+  gl.useProgram(PB.p);
+  gl.uniformMatrix4fv(PB.u.uP, false, P); gl.uniformMatrix4fv(PB.u.uV, false, V); gl.uniformMatrix4fv(PB.u.uM, false, M);
+  gl.uniform1f(PB.u.uT, asm.t); gl.uniform1f(PB.u.uPx, S * 1.6 * pxk); gl.uniform1f(PB.u.uDim, cam.dim); gl.uniform2fv(PB.u.uShift, shift);
+  attr(PB, 'aPos', bufs.bPos, 3); attr(PB, 'aStart', bufs.bStart, 3); attr(PB, 'aNor', bufs.bNor, 3); attr(PB, 'aCol', bufs.bCol, 3, gl.UNSIGNED_BYTE, true); attr(PB, 'aD', bufs.bD, 2); attr(PB, 'aS', bufs.bS, 1);
+  gl.drawArrays(gl.POINTS, 0, NPTS); offAttrs(PB);
+  // butterfly
+  const bp = bflyPose(flyClock, dt), bscale = .27;
+  gl.useProgram(PF.p);
+  gl.uniformMatrix4fv(PF.u.uP, false, P); gl.uniformMatrix4fv(PF.u.uV, false, V); gl.uniformMatrix4fv(PF.u.uM, false, M);
+  gl.uniformMatrix4fv(PF.u.uB, false, m4.basis(bp.x, bp.y, bp.z, bp.p, bscale));
+  gl.uniform1f(PF.u.uFlap, bp.flap); gl.uniform1f(PF.u.uPx, .026 * bscale * 1.7 * pxk); gl.uniform1f(PF.u.uDim, Math.max(cam.dim, .8)); gl.uniform2fv(PF.u.uShift, shift);
+  attr(PF, 'aPos', bufs.fPos, 3); attr(PF, 'aCol', bufs.fCol, 3); attr(PF, 'aW', bufs.fW, 1);
+  gl.drawArrays(gl.POINTS, 0, BF.w.length); offAttrs(PF);
+  // glowing layers
+  gl.enable(gl.BLEND); gl.depthMask(false);
+  gl.useProgram(PG.p);
+  gl.uniformMatrix4fv(PG.u.uP, false, P); gl.uniformMatrix4fv(PG.u.uV, false, V); gl.uniform1f(PG.u.uTime, clock); gl.uniform2fv(PG.u.uShift, shift);
+  if (foilReady && foilOn) {
+    gl.uniformMatrix4fv(PG.u.uM, false, M); gl.uniform1f(PG.u.uT, foilT * (REDUCED ? 3 : 1));
+    attr(PG, 'aPos', bufs.oPos, 3); attr(PG, 'aStart', bufs.oStart, 3); attr(PG, 'aP', bufs.oP, 4);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1f(PG.u.uMode, 2); gl.uniform1f(PG.u.uAlpha, .5 * cam.dim); gl.uniform1f(PG.u.uPx, S * 3.4 * pxk);
+    attr(PG, 'aCol', bufs.hCol, 3); gl.drawArrays(gl.POINTS, 0, FOIL.pos.length / 3);
+    gl.blendFunc(gl.ONE, gl.ONE); gl.uniform1f(PG.u.uMode, 1); gl.uniform1f(PG.u.uAlpha, .78 * cam.dim); gl.uniform1f(PG.u.uPx, S * 1.55 * pxk);
+    attr(PG, 'aCol', bufs.oCol, 3); gl.drawArrays(gl.POINTS, 0, FOIL.pos.length / 3);
+    offAttrs(PG);
+  }
+  // trail behind the butterfly
+  const tr = trail;
+  for (let i = 0; i < trailN; i++) { if (tr.p[i * 4] > 0) { tr.p[i * 4] = Math.max(0, tr.p[i * 4] - dt / 1.3); tr.pos[i * 3] += tr.vel[i * 3] * dt; tr.pos[i * 3 + 1] += tr.vel[i * 3 + 1] * dt; tr.pos[i * 3 + 2] += tr.vel[i * 3 + 2] * dt; } }
+  if (bp.flying && !REDUCED) for (let j = 0; j < 3; j++) { const i = tr.head; tr.head = (tr.head + 1) % trailN; tr.pos.set([bp.p[0] + (R() - .5) * .05, bp.p[1] + (R() - .5) * .05, bp.p[2] + (R() - .5) * .05], i * 3); tr.vel.set([(R() - .5) * .12, -.05 - R() * .1, (R() - .5) * .12], i * 3); tr.p.set([1, R(), .5 + R() * .9, 0], i * 4); }
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufs.tPos); gl.bufferSubData(gl.ARRAY_BUFFER, 0, tr.pos); gl.bindBuffer(gl.ARRAY_BUFFER, bufs.tP); gl.bufferSubData(gl.ARRAY_BUFFER, 0, tr.p);
+  gl.blendFunc(gl.ONE, gl.ONE);
+  gl.uniformMatrix4fv(PG.u.uM, false, M); gl.uniform1f(PG.u.uMode, 3); gl.uniform1f(PG.u.uAlpha, .9); gl.uniform1f(PG.u.uPx, S * 2.2 * pxk);
+  attr(PG, 'aPos', bufs.tPos, 3); attr(PG, 'aStart', bufs.tPos, 3); attr(PG, 'aCol', bufs.tCol, 3); attr(PG, 'aP', bufs.tP, 4);
+  gl.drawArrays(gl.POINTS, 0, trailN); offAttrs(PG);
+  // floating gold dust (does not turn with the bouquet)
+  gl.uniformMatrix4fv(PG.u.uM, false, IDM); gl.uniform1f(PG.u.uMode, 0); gl.uniform1f(PG.u.uAlpha, .55); gl.uniform1f(PG.u.uPx, S * 2.0 * pxk);
+  attr(PG, 'aPos', bufs.dPos, 3); attr(PG, 'aStart', bufs.dStart, 3); attr(PG, 'aCol', bufs.dCol, 3); attr(PG, 'aP', bufs.dP, 4);
+  gl.drawArrays(gl.POINTS, 0, DUST.p.length / 4); offAttrs(PG);
+}
+
+// ------------------------------------------------------------------ hint after the bouquet is complete
+let hintShown = false;
+function showHint() { if (hintShown || !gl) return; hintShown = true; $('hint').classList.add('on'); setTimeout(() => $('hint').classList.remove('on'), 5200 / SPEED); }
+
+// ------------------------------------------------------------------ the story
+async function begin() {
+  $('sStart').onclick = null; started = true;
+  chime();
+  show('');
+  const speed = status === 'pending' ? 1 : 1.6;
+  assemble(speed); flyClock = 0; scheduleAfterAssembly();
+  const full = (TA / speed) * 1000;
+  await wait(full + 600); showHint();
+  await wait(3800);
+  $('hint').classList.remove('on');
+  playLetter('gift');
+}
+
+async function init() {
+  applyLang(); resize(); setPlayIcon();
+  if (MUSIC) music.src = MUSIC;
+  requestAnimationFrame(frame);
+  applyLang();
+  $('loader').classList.add('off');
+  show('sStart');
+  $('sStart').onclick = begin;
+  if (q.has('auto')) setTimeout(begin, 300);
+}
+window.__bq = { get state() { return { scene, status, n: NPTS, buildMs: Math.round(buildMs), t: asm.t, TA, live: LIVE, foil: FOIL.pos.length / 3, bfly: BF.w.length }; }, begin,
+  dbg: { // test helpers: freeze the clocks and set the camera directly
+    t(v) { started = true; asm.on = true; asm.t = v; asm.dir = 0; }, fly(v) { flyClock = v; }, land(w) { bfly.w = w; bfly.wT = w; bfly.k = 1; },
+    foil(v) { buildFoil(); foilOn = true; foilT = v; }, scene(id) { show(id); }, yaw(v, p) { cam.yaw = v; if (p !== undefined) cam.pitch = p; cam.yawV = 0; lastTouch = performance.now() + 1e9; },
+    zoom(u) { cam.user = u; }, snapCam() { cam.sx = cam.tSx; cam.sy = cam.tSy; cam.hh = cam.tHH; cam.hw = cam.tHW; cam.dim = cam.tDim; }, freezeFly(on) { bfly.frozen = on; } } };
+// =================================================================== OUR SONG'S WORDS, beside the bouquet, in time with the record
+// Read from lyrics.lrc and lyrics-fx.json next to this page (Osama uploads them himself). If either is missing, nothing shows and nothing breaks.
+// The times in lyrics.lrc are final: no offset is added here.
+const LY = { lines: [], set: { offset: 0, fadeIn: .45, fadeOut: .6, overlap: .35, stagger: .05, scale: 1, first: 'R', maxHold: 5.5 }, els: new Map(), ready: false };
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const eff = L0 => L0.t + LY.set.offset;
+
+function parseLRC(src) {
+  const out = [], meta = []; let off = null;
+  String(src || '').replace(/\r/g, '').split('\n').forEach(raw => {
+    let line = raw.trim(); if (!line) return;
+    const tag = line.match(/^\[([A-Za-z#]+)\s*:(.*)\]$/);
+    if (tag) { if (tag[1].toLowerCase() === 'offset') { const v = parseFloat(tag[2]); if (isFinite(v)) off = v; } else meta.push(line); return; }
+    const times = []; let m;
+    const re = /^\[(\d{1,3}):(\d{1,2}(?:[.:]\d{1,3})?)\]/;
+    while ((m = line.match(re))) { times.push(Number(m[1]) * 60 + Number(m[2].replace(':', '.'))); line = line.slice(m[0].length); }
+    const text = line.replace(/<\d{1,3}:\d{1,2}(?:[.:]\d{1,3})?>/g, '').trim();
+    if (times.length) times.forEach(t => out.push({ t, d: null, side: 'auto', text, sel: false }));
+    else out.push({ t: null, d: null, side: 'auto', text, sel: false });
+  });
+  const timed = out.filter(x => x.t !== null).sort((a, b) => a.t - b.t), untimed = out.filter(x => x.t === null);
+  return { lines: timed.concat(untimed), meta, off };
+}
+function nextIdx(i) { const s = eff(LY.lines[i]); let best = -1, bs = 1e9; LY.lines.forEach((l, j) => { if (j === i || l.t === null) return; const e = eff(l); if (e > s + 1e-6 && e < bs) { bs = e; best = j; } }); return best; }
+function autoDur(i) { const L0 = LY.lines[i], s = eff(L0), n = nextIdx(i); const e = n < 0 ? s + LY.set.maxHold : Math.min(eff(LY.lines[n]) + LY.set.overlap, s + LY.set.maxHold); return Math.max(.4, e - s); }
+function durOf(i) { const L0 = LY.lines[i]; return L0.d == null ? autoDur(i) : L0.d; }
+function materialize() { LY.lines.forEach((l, i) => { if (l.t !== null && l.d == null) l.d = Number(f2(autoDur(i))); }); }
+function order(i) { const s = eff(LY.lines[i]); let k = 0; LY.lines.forEach((l, j) => { if (l.t !== null && l.text && (eff(l) < s - 1e-6 || (Math.abs(eff(l) - s) < 1e-6 && j < i))) k++; }); return k; }
+function sideOf(i) { const L0 = LY.lines[i]; if (L0.side === 'R' || L0.side === 'L') return L0.side; const even = order(i) % 2 === 0; return (even === (LY.set.first === 'R')) ? 'R' : 'L'; }
+// ------------------------------------------------------------------ where the bouquet is on screen (so the words never cover it)
+let PROF = null;
+function buildProfile() {
+  let y0 = 1e9, y1 = -1e9; for (let i = 1; i < POS.length; i += 3) { const y = POS[i]; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const Ls = landSpot(), by0 = Ls.p[1] - .1, by1 = Ls.p[1] + .2; y0 = Math.min(y0, by0); y1 = Math.max(y1, by1);
+  const NB = 64, r = new Float32Array(NB), bin = y => clamp(Math.floor((y - y0) / (y1 - y0) * NB), 0, NB - 1);
+  for (let i = 0; i < POS.length; i += 12) { const rr = Math.hypot(POS[i], POS[i + 2]), b = bin(POS[i + 1]); if (rr > r[b]) r[b] = rr; }
+  const rb = Math.hypot(Ls.p[0], Ls.p[2]) + .2; for (let b = bin(by0); b <= bin(by1); b++) r[b] = Math.max(r[b], rb);   // the butterfly resting on a lily
+  const r2 = new Float32Array(NB); for (let b = 0; b < NB; b++) r2[b] = r[b] > 0 ? Math.max(r[b], r[b - 1] || 0, r[b + 1] || 0) + .045 : 0;
+  PROF = { y0, y1, NB, r: r2 };
+}
+function projector() {
+  const asp = W / H, dist = Math.max(1.2 / (TANV * cam.hh), 1.06 / (TANV * asp * cam.hw)) * cam.user;
+  const m = m4.mul(m4.persp(FOV, asp, .05, 40), m4.mul(m4.tr(0, .06, -dist), m4.rotX(cam.pitch)));
+  return (x, y, z) => { const cx = m[0] * x + m[4] * y + m[8] * z + m[12], cy = m[1] * x + m[5] * y + m[9] * z + m[13], cw = m[3] * x + m[7] * y + m[11] * z + m[15];
+    return [((cx / cw + cam.sx) + 1) / 2 * innerWidth, (1 - (cy / cw + cam.sy)) / 2 * innerHeight]; };
+}
+const RS = 4;
+function silhouette() {
+  if (!PROF) buildProfile();
+  const pr = projector(), n = Math.ceil(innerHeight / RS) + 1, mn = new Float32Array(n).fill(1e9), mx = new Float32Array(n).fill(-1e9);
+  const { y0, y1, NB, r } = PROF;
+  for (let b = 0; b < NB; b++) {
+    if (r[b] <= 0) continue;
+    let lo = 1e9, hi = -1e9, top = 1e9, bot = -1e9;
+    for (const Y of [y0 + b / NB * (y1 - y0), y0 + (b + 1) / NB * (y1 - y0)]) for (let a = 0; a < 20; a++) {
+      const th = a / 20 * 6.2832, p = pr(r[b] * Math.cos(th), Y, r[b] * Math.sin(th));
+      lo = Math.min(lo, p[0]); hi = Math.max(hi, p[0]); top = Math.min(top, p[1]); bot = Math.max(bot, p[1]);
+    }
+    for (let k = Math.max(0, Math.floor(top / RS) - 3); k <= Math.min(n - 1, Math.ceil(bot / RS) + 3); k++) { mn[k] = Math.min(mn[k], lo); mx[k] = Math.max(mx[k], hi); }
+  }
+  let first = -1, last = -1; for (let k = 0; k < n; k++) if (mx[k] > -1e8) { if (first < 0) first = k; last = k; }
+  return { n, mn, mx, top: first * RS, bot: last * RS };
+}
+function obstacles(skipIdx, side, newStart) {
+  const out = [];
+  const add = el => { if (!el) return; const r = el.getBoundingClientRect(); if (r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden' && el.offsetParent !== null) out.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom }); };
+  ['deck', 'vcap', 'bToGift', 'vBackRow', 'bLang'].forEach(id => add($(id)));
+  LY.els.forEach((o, j) => { if (j !== skipIdx && o.side === side && o.kill === null && o.end > newStart + .5) out.push({ left: o.x, right: o.x + o.w, top: o.y, bottom: o.y + o.h }); });
+  return out;
+}
+function laneRow(sil, k, side, obs) {
+  const Wd = innerWidth, m = 14, PAD = 12, y = k * RS; let lo, hi;
+  if (k < sil.n && sil.mx[k] > -1e8) { if (side > 0) { lo = sil.mx[k] + PAD; hi = Wd - m; } else { lo = m; hi = sil.mn[k] - PAD; } }
+  else if (side > 0) { lo = Wd / 2 + 8; hi = Wd - m; } else { lo = m; hi = Wd / 2 - 8; }
+  for (const o of obs) {
+    if (y < o.top - 6 || y > o.bottom + 6) continue;
+    if (o.right <= lo || o.left >= hi) continue;                         // not in the way
+    if (side > 0) { if (o.left <= lo + 1) lo = o.right + 6; else hi = o.left - 6; }   // keep the part next to the bouquet
+    else { if (o.right >= hi - 1) hi = o.left - 6; else lo = o.right + 6; }
+  }
+  return [lo, hi];
+}
+const mCache = new Map();
+function measure(text, f, w, ar) {
+  const key = f + '|' + Math.round(w) + '|' + (ar ? 1 : 0) + '|' + text; if (mCache.has(key)) return mCache.get(key);
+  const el = $('lyMeasure'); el.className = 'lyr' + (ar ? ' ar' : ''); el.style.fontSize = f + 'px'; el.style.width = w + 'px'; el.textContent = text;
+  const h = el.offsetHeight; if (mCache.size > 4000) mCache.clear(); mCache.set(key, h); return h;
+}
+const isAr = s => /[\u0600-\u06FF]/.test(s);
+function place(i) {
+  const L0 = LY.lines[i], side = sideOf(i) === 'R' ? 1 : -1, text = L0.text, ar = isAr(text);
+  const sil = silhouette(), obs = obstacles(i, side === 1 ? 'R' : 'L', eff(L0)), Hh = innerHeight;
+  const minTop = Math.max(10, $('bLang').getBoundingClientRect().bottom + 6);
+  const span = sil.bot > sil.top ? [sil.top, sil.bot] : [Hh * .15, Hh * .45];
+  const anchor = span[0] + (span[1] - span[0]) * (side > 0 ? .44 : .64);
+  const base = clamp(innerWidth * .05, 16, 23) * LY.set.scale;
+  const fits = (f, y0) => {                                                  // can the line sit here with font f?
+    let w = 0, L = 0, R = 0;
+    const rows = h => { let lo = -1e9, hi = 1e9; for (let k = Math.floor(y0 / RS); k <= Math.ceil((y0 + h) / RS); k++) { const [a, b] = laneRow(sil, k, side, obs); lo = Math.max(lo, a); hi = Math.min(hi, b); } return [lo, hi]; };
+    [L, R] = rows(f * 2.7); w = Math.floor((R - L) / 8) * 8; if (w < Math.max(70, f * 3.6)) return null;
+    let h = measure(text, f, w, ar);
+    if (y0 + h > Hh - 8) return null;
+    [L, R] = rows(h); if (R - L < w - 1) { w = Math.floor((R - L) / 8) * 8; if (w < Math.max(70, f * 3.6)) return null; h = measure(text, f, w, ar); [L, R] = rows(h); if (R - L < w - 1) return null; }
+    return { x: L, w, h, y: y0, f };
+  };
+  // try a few sizes; prefer big, few lines, and close to the lane's home height
+  let best = null;
+  const fTop = Math.round(base);
+  for (let f = fTop; f >= 13; f--) {
+    if (best && f < fTop - 4) break;
+    for (let y0 = minTop; y0 < Hh - 20; y0 += 5) {
+      const c = fits(f, y0); if (!c) continue;
+      const lines = Math.max(1, Math.round(c.h / (f * (ar ? 1.55 : 1.3))));
+      const cost = Math.abs(y0 + c.h / 2 - anchor) / Hh + (fTop - f) * .07 + Math.max(0, lines - 2) * .2;
+      if (!best || cost < best.cost) best = { ...c, cost };
+    }
+  }
+  if (best) return { ...best, side: side > 0 ? 'R' : 'L', ar, fb: false };
+  // no room anywhere beside the bouquet: centred just above the record player, on a soft shadow (counted as a warning)
+  LY.fallbacks++;
+  const deckTop = $('deck').getBoundingClientRect().top || Hh * .5, f = 15, w = Math.min(innerWidth - 40, 340), h = measure(text, f, w, ar);
+  return { x: (innerWidth - w) / 2, w, h, y: Math.max(minTop, deckTop - h - 10), f, side: side > 0 ? 'R' : 'L', ar, fb: true };
+}
+
+// ------------------------------------------------------------------ the stage: words fade in word by word, cross-fade, drift out
+function makeEl(i) {
+  const L0 = LY.lines[i], p = place(i), el = document.createElement('p');
+  el.className = 'lyr' + (p.ar ? ' ar' : '') + (p.fb ? ' fb' : ''); el.dir = 'auto';
+  el.style.cssText = `left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px;width:${p.w.toFixed(1)}px;font-size:${p.f}px;opacity:0`;
+  const words = [];
+  L0.text.split(/(\s+)/).forEach(part => { if (!part) return; if (/^\s+$/.test(part)) el.appendChild(document.createTextNode(' ')); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = part; el.appendChild(s); words.push(s); } });
+  $('lyr').appendChild(el);
+  const o = { el, words, side: p.side, x: p.x, y: p.y, w: p.w, h: p.h, f: p.f, fb: p.fb, end: eff(L0) + durOf(i), kill: null };
+  LY.els.set(i, o); return o;
+}
+function clearStage() { LY.els.forEach(o => o.el.remove()); LY.els.clear(); }
+let stC = -1, stAt = 0;
+function songT() {                                   // the song's own clock (follows pause, seek and speed); smoothed between updates
+  const c = music.currentTime || 0, now = performance.now();
+  if (c !== stC) { stC = c; stAt = now; }
+  if (music.paused || !MUSIC) return c;
+  return c + Math.min(.12, (now - stAt) / 1000 * (music.playbackRate || 1));
+}
+function lyFrame() {
+  requestAnimationFrame(lyFrame);
+  if (!LY.ready) return;
+  const T = songT(), s = LY.set;
+  const vis = LY.ready && scene === 'sVinyl' && vinyl.landed && !!MUSIC;
+  LY.lines.forEach((L0, i) => {
+    if (L0.t === null || !L0.text) return;
+    const st = eff(L0), d = durOf(i), en = st + d;
+    let o = LY.els.get(i);
+    const inWin = vis && T >= st - .35 && T < en + .02;
+    if (!inWin) { if (o) { o.el.remove(); LY.els.delete(i); } return; }
+    if (!o) o = makeEl(i);
+    const fi = clamp(s.fadeIn, .05, Math.max(.05, d * .45)), fo = clamp(s.fadeOut, .05, Math.max(.05, d * .5));
+    const endT = o.kill !== null ? Math.min(en, o.kill) : en;
+    const out = sstep(0, 1, clamp((endT - T) / fo, 0, 1));
+    const sg = o.side === 'R' ? 1 : -1, stag = Math.min(s.stagger, (d * .5) / Math.max(1, o.words.length));
+    o.words.forEach((w, j) => {
+      const a = easeOut(clamp((T - st - j * stag) / fi, 0, 1));
+      w.style.opacity = a.toFixed(3);
+      w.style.transform = a < 1 ? `translateX(${(sg * (1 - a) * 16).toFixed(1)}px)` : '';
+      w.style.filter = a < 1 ? `blur(${((1 - a) * 6).toFixed(2)}px)` : '';
+    });
+    o.el.style.opacity = out.toFixed(3);
+    o.el.style.transform = out < 1 ? `translateY(${(-(1 - out) * 10).toFixed(1)}px)` : '';
+    o.el.style.filter = out < 1 ? `blur(${((1 - out) * 5).toFixed(2)}px)` : '';
+    if (out <= 0) { o.el.style.opacity = '0'; }
+  });
+  // a third overlapping line on the same side: let the oldest one go a little sooner
+  ['R', 'L'].forEach(sd => { const act = [...LY.els.entries()].filter(([j, o]) => o.side === sd && o.kill === null && T >= eff(LY.lines[j])); if (act.length > 1) { act.sort((a, b) => eff(LY.lines[a[0]]) - eff(LY.lines[b[0]])); for (let k = 0; k < act.length - 1; k++) act[k][1].kill = T + .25; } });
+}
+addEventListener('resize', () => { mCache.clear(); clearStage(); });
+
+function applyLyrics(text, fx) {                 // same rules as the approved page: times and durations exactly as written, no offset
+  const p = parseLRC(text), lines = p.lines.filter(l => l.t !== null && l.text);
+  if (!lines.length) return 0;
+  clearStage(); LY.ready = false; LY.lines = lines;
+  if (fx && fx.format === 'ruby-lyrics-fx') {
+    const s = fx.settings || {}, num = (v, d) => (typeof v === 'number' && isFinite(v) ? v : d);
+    Object.assign(LY.set, { fadeIn: num(s.fadeIn, LY.set.fadeIn), fadeOut: num(s.fadeOut, LY.set.fadeOut), overlap: num(s.overlap, LY.set.overlap), stagger: num(s.wordStagger, LY.set.stagger), scale: num(s.fontScale, LY.set.scale), first: s.firstSide === 'L' ? 'L' : 'R', maxHold: num(s.maxHold, LY.set.maxHold) });
+  }
+  LY.lines.forEach((l, i) => { l.d = autoDur(i); });                     // used only for a line the settings file doesn't mention
+  let hit = 0;
+  if (fx && Array.isArray(fx.lines)) fx.lines.forEach(x => {
+    const i = LY.lines.findIndex(l => Math.abs(eff(l) - x.start) < .03);  // matched by start time
+    if (i < 0) return; hit++;
+    if (typeof x.dur === 'number' && x.dur > 0) LY.lines[i].d = x.dur;
+    if (x.side === 'R' || x.side === 'L') LY.lines[i].side = x.side;
+  });
+  LY.ready = true; return hit;
+}
+async function loadLyrics() {
+  try {
+    const r = await fetch('lyrics.lrc', { cache: 'no-cache' });
+    if (!r.ok) return;
+    const text = await r.text();
+    let fx = null;
+    try { const r2 = await fetch('lyrics-fx.json', { cache: 'no-cache' }); if (r2.ok) fx = await r2.json(); } catch (e) { fx = null; }
+    applyLyrics(text, fx);
+  } catch (e) { LY.ready = false; }
+}
+requestAnimationFrame(lyFrame);
+loadLyrics();
+
+
+init();
+})();
+</script>
+</body>
+</html>
